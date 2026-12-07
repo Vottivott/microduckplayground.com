@@ -3,7 +3,7 @@
    go (https://eu.i.posthog.com, or the managed proxy's subdomain once it is live). */
 (function () {
 var TOKEN = 'phc_vMdbfUcMPkgc2gcSgBWbmQ2XjZXjCu3VV5tdNjpgMPQp';
-var HOST = 'https://eu.i.posthog.com';
+var HOST = 'https://pond.microduckplayground.com';
 if (!TOKEN) return;
 if (location.hostname.replace(/^www\./, '') !== 'microduckplayground.com') return;   // (only the real site, never previews or tests)
 try {                                         // (?notrack once turns tracking off in that browser for good; ?track turns it back on)
