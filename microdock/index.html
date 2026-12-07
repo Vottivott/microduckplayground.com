@@ -112,8 +112,10 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .btn.dark{background:transparent;color:#2f251d;box-shadow:inset 0 0 0 2px rgba(47,37,29,.75)}
 .btn.dark:hover{color:#000;box-shadow:inset 0 0 0 2px #000;background:rgba(255,255,255,.25)}
 .mv1{position:absolute;inset:0;background-size:1200% 100%;background-repeat:no-repeat;opacity:0}
-.once1.on .mv1{opacity:1;animation:sm 1.8s steps(12,jump-none) 1 forwards}
-@media (hover:hover){.once1:hover .mv1{opacity:1;animation:sm 1.8s steps(12,jump-none) 1 forwards}}
+.once1.on .mv1{opacity:1;animation:smh12 2.4s infinite}
+@media (hover:hover){.once1:hover .mv1{opacity:1;animation:smh12 2.4s infinite}}
+@keyframes smh12{0%{background-position:0 0;animation-timing-function:steps(12,jump-none)}64%{background-position:100% 0}100%{background-position:100% 0}}
+@keyframes smh16{0%{background-position:0 0;animation-timing-function:steps(16,jump-none)}64%{background-position:100% 0}100%{background-position:100% 0}}
 .ph-doze{background-image:url(/assets/dozing.jpg)}html.ready .ph-doze .mv1{background-image:url(/assets/dozing_loop.webp)}
 .ph-dock{background-image:url(/assets/charging_big.jpg)}html.ready .ph-dock .mv{background-image:url(/assets/charging_big_loop.webp)}
 .docks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:84px;align-items:center;padding-top:120px;padding-bottom:100px}
@@ -291,7 +293,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <div class="wrap" style="padding-top: 34px; padding-bottom: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; font-size: 14px">
 <span style="font-family: Anton, Impact, sans-serif; font-size: 20px; letter-spacing: 0.03em; color: #efe6db">MICRODUCK PLAYGROUND</span>
 <span>Experiments by Hannes von Essen. Microduck is an open-source robot by Pollen Robotics.</span>
-<span style="display: flex; gap: 20px"><a href="https://www.youtube.com/@HannesVonEssen" style="color: #f3a26f">YouTube</a><a href="https://github.com/Vottivott/microduck-playground" style="color: #f3a26f">GitHub</a></span>
+<span style="display: flex; gap: 20px"><a href="https://www.youtube.com/@HannesVonEssen" style="color: #f3a26f">YouTube</a><a href="https://github.com/Vottivott/microduck-playground" style="color: #f3a26f">GitHub</a><a href="https://x.com/HannesVonEssen" style="color: #f3a26f">X</a></span>
 </div>
 </footer>
 </div>

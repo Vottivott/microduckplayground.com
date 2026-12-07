@@ -16,7 +16,7 @@
   });
   var narrow = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;   // (one column on phones, no hover: the photo in view plays by itself)
   if (narrow && !reduce && 'IntersectionObserver' in window) {
-    var col = [].slice.call(d.querySelectorAll('.row [data-play]')), ratio = [], held = [], auto = null, at = 0, steps = [];
+    var col = [].slice.call(photos), ratio = [], held = [], auto = null, at = 0, steps = [];
     for (var s = 0; s <= 20; s++) steps.push(s / 20);
     function setOn(b, on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
     function pick() {                                                // (the most-centred photo that is at least 60% on screen; none on wide screens)
