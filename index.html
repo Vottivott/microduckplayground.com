@@ -48,7 +48,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 @keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
 .peg{position:absolute;top:-22px;left:50%;width:12px;height:40px;margin-left:-6px;border-radius:3px;background:linear-gradient(90deg,#c9a074,#e1c19b 45%,#b48a5f);box-shadow:0 3px 5px rgba(0,0,0,.45);z-index:4}
 .peg::after{content:"";position:absolute;left:5px;top:6px;width:2px;height:28px;background:rgba(70,45,25,.55)}
-.pol{position:relative;display:block;width:100%;border:0;margin:0;font:inherit;color:inherit;text-align:center;text-decoration:none;background:#f6f2ea;padding:10px 10px 0;box-shadow:0 26px 40px -16px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.4);transform:rotate(var(--t,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.pol{position:relative;display:block;width:100%;box-sizing:border-box;border:0;margin:0;font:inherit;color:inherit;text-align:center;text-decoration:none;background:#f6f2ea;padding:10px 10px 0;box-shadow:0 26px 40px -16px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.4);transform:rotate(var(--t,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .pol:focus-visible{outline:3px solid #e2661f;outline-offset:4px}
 .ph{position:relative;display:block;aspect-ratio:4/5;background-size:cover;background-position:center;overflow:hidden;filter:brightness(.74) saturate(.78) sepia(.15);transition:filter .6s ease}
 .ph.wide{aspect-ratio:5/4}
@@ -180,7 +180,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 500 60 1000 8" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
 <div class="hang" style="margin-top: 24px; animation: none">
 <span class="peg" style="left: 24%"></span><span class="peg" style="left: 76%"></span>
-<a class="pol once n16" href="/charging/" data-play="practice_runs" aria-label="Practice runs: the docking skill"><span class="ph wide ph-practice"><span class="mv"></span></span><span class="cap">64 PRACTICE RUNS</span></a>
+<a class="pol once n16" href="/charging/" data-play="practice_runs" aria-label="Reinforcement learning: 64 practice runs of the docking skill"><span class="ph wide ph-practice"><span class="mv"></span></span><span class="cap">REINFORCEMENT LEARNING</span></a>
 </div>
 </div>
 <p class="lbl">64 re-runs of the backwards scoot from one start, early in training. The bright spot is the ducks told to hold still; the orange one backs up straight. <a href="/charging/">The docking skill &#8594;</a></p>

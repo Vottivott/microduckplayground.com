@@ -41,7 +41,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 @keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
 .peg{position:absolute;top:-22px;left:50%;width:12px;height:40px;margin-left:-6px;border-radius:3px;background:linear-gradient(90deg,#c9a074,#e1c19b 45%,#b48a5f);box-shadow:0 3px 5px rgba(0,0,0,.45);z-index:4}
 .peg::after{content:"";position:absolute;left:5px;top:6px;width:2px;height:28px;background:rgba(70,45,25,.55)}
-.pol{position:relative;display:block;width:100%;border:0;margin:0;font:inherit;color:inherit;text-align:center;background:#f6f2ea;padding:12px 12px 0;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.4);transform:rotate(var(--t,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.pol{position:relative;display:block;width:100%;box-sizing:border-box;border:0;margin:0;font:inherit;color:inherit;text-align:center;background:#f6f2ea;padding:12px 12px 0;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.4);transform:rotate(var(--t,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .pol:focus-visible{outline:3px solid #e2661f;outline-offset:4px}
 .ph{position:relative;display:block;aspect-ratio:4/5;background-size:cover;background-position:center;overflow:hidden}
 .mv{position:absolute;inset:0;background-size:1200% 100%;background-repeat:no-repeat;opacity:1;animation:sm 1.5s steps(12,jump-none) infinite}
