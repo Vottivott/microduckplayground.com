@@ -14,6 +14,34 @@
     b.addEventListener('mouseenter', function () { clearTimeout(t); t = setTimeout(function () { played(b, 'hover'); }, 700); });
     b.addEventListener('mouseleave', function () { clearTimeout(t); });
   });
+  var narrow = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;   // (one column on phones, no hover: the photo in view plays by itself)
+  if (narrow && !reduce && 'IntersectionObserver' in window) {
+    var col = [].slice.call(d.querySelectorAll('.row [data-play]')), ratio = [], held = [], auto = null, at = 0, steps = [];
+    for (var s = 0; s <= 20; s++) steps.push(s / 20);
+    function setOn(b, on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    function pick() {                                                // (the most-centred photo that is at least 60% on screen; none on wide screens)
+      var best = null, bd = 1e9, mid = window.innerHeight / 2;
+      if (narrow.matches) col.forEach(function (b, i) {
+        if (!(ratio[i] >= 0.6) || held[i]) return;
+        var r = b.getBoundingClientRect(), dd = Math.abs(r.top + r.height / 2 - mid); if (dd < bd) { bd = dd; best = b; }
+      });
+      if (best === auto) return;
+      if (auto) setOn(auto, false);
+      auto = best; clearTimeout(at);
+      if (best) { photos.forEach(function (o) { if (o !== best) setOn(o, false); }); setOn(best, true); at = setTimeout(function () { if (auto === best) played(best, 'scroll'); }, 700); }
+    }
+    var watch = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var i = col.indexOf(e.target); ratio[i] = e.intersectionRatio; if (!e.isIntersecting) held[i] = 0; });
+      pick();
+    }, { threshold: steps });
+    col.forEach(function (b, i) {
+      watch.observe(b);
+      b.addEventListener('click', function () {                      // (a tap still wins: tapping the playing photo stops it until it has left the screen)
+        if (b.classList.contains('on')) { auto = b; held[i] = 0; } else { held[i] = 1; if (auto === b) auto = null; }
+      });
+    });
+    if (narrow.addEventListener) narrow.addEventListener('change', pick); else if (narrow.addListener) narrow.addListener(pick);
+  }
   d.querySelectorAll('[data-pause]').forEach(function (b) {
     b.addEventListener('click', function () {
       var p = b.classList.toggle('paused'), i = b.querySelector('.cap i');
