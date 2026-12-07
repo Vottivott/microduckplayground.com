@@ -61,13 +61,14 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .pill{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;max-width:34em;padding:12px 16px;border-radius:10px;background:rgba(239,230,219,.07);box-shadow:inset 0 0 0 1px rgba(239,230,219,.14);font-size:15px;line-height:1.5;color:#d9cdbf}
 .pill svg{flex:0 0 16px;margin-top:3px}
 .scored{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start;padding-top:70px;padding-bottom:96px}
-.card{position:relative;background:#f6f1e7;color:#2f251d;padding:34px 36px 24px;box-sizing:border-box;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);transform:rotate(-.5deg)}
+.card{position:relative;--paper:#f6f1e7;background:var(--paper);color:#2f251d;padding:34px 36px 24px;box-sizing:border-box;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);transform:rotate(-.5deg)}
 .tape{position:absolute;top:-15px;left:50%;width:112px;height:32px;margin-left:-56px;background:rgba(242,232,206,.8);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-4deg);z-index:4}
 .cardh{display:flex;justify-content:space-between;gap:12px;margin:0;padding-bottom:12px;border-bottom:2px solid #2f251d;font:800 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#6f6053}
 .terms{list-style:none;margin:0;padding:0}
-.terms li{display:flex;align-items:center;gap:18px;padding:13px 0;border-bottom:1px dashed rgba(47,37,29,.3)}
-.ill{position:relative;flex:0 0 74px;height:74px;margin-left:4px;background-color:#fff;background-repeat:no-repeat;box-shadow:0 0 0 1px rgba(47,37,29,.22),0 1px 2px rgba(47,37,29,.18)}
-.sg{position:absolute;left:-7px;top:-7px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 17px/1 Inter,system-ui,sans-serif;color:#fff;box-shadow:0 1px 2px rgba(47,37,29,.35)}
+.terms li{display:flex;align-items:center;gap:18px;padding:10px 0;border-bottom:1px dashed rgba(47,37,29,.3)}
+.ill{position:relative;flex:0 0 80px;height:80px}
+.pic{position:absolute;inset:0;background-color:var(--paper);background-repeat:no-repeat;background-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.sg{position:absolute;left:-2px;top:-2px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 17px/1 Inter,system-ui,sans-serif;color:#fff;box-shadow:0 1px 2px rgba(47,37,29,.35)}
 .plus .sg{background:#2f7d4a}.minus .sg{background:#c2410c}.gate .sg{background:#5d4f43;font-size:14px}
 .tx{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:baseline}
 .terms b{font-size:17px;line-height:1.35}
@@ -98,11 +99,11 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .pnc strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;color:#fbf3ea}
 .pnc:hover strong{color:#f3a26f}
 @media (max-width:900px){.hero2,.scored,.along{grid-template-columns:minmax(0,1fr);gap:48px}.hero2 .line{max-width:440px;width:100%;justify-self:center}}
-@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.facts{grid-template-columns:minmax(0,1fr)}.card{padding:28px 20px 20px}.story{padding:28px 22px 24px}.pn{grid-template-columns:minmax(0,1fr);gap:28px}.pnc.next{justify-content:flex-start;text-align:left;flex-direction:row-reverse}.terms li{gap:14px;align-items:flex-start}.ill{flex-basis:58px;height:58px;margin-top:3px}.tx{grid-template-columns:minmax(0,1fr)}.terms .d,.terms code{grid-column:auto}.terms b{font-size:16px}.terms .w{margin-top:2px}.terms code{font-size:11px}}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.facts{grid-template-columns:minmax(0,1fr)}.card{padding:28px 20px 20px}.story{padding:28px 22px 24px}.pn{grid-template-columns:minmax(0,1fr);gap:28px}.pnc.next{justify-content:flex-start;text-align:left;flex-direction:row-reverse}.terms li{gap:14px;align-items:flex-start;padding:13px 0}.ill{flex-basis:62px;height:62px;margin-top:1px}.tx{grid-template-columns:minmax(0,1fr)}.terms .d,.terms code{grid-column:auto}.terms b{font-size:16px}.terms .w{margin-top:2px}.terms code{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.hang{animation:none}.pol .mv{animation:none !important;opacity:0 !important}}
 .ph-hero{background-image:url(/assets/swing_big.jpg)}.ph-hero .mv{background-image:url(/assets/swing_big_loop.webp)}
 .th-prev{background-image:url(/assets/stilts.jpg)}.th-next{background-image:url(/assets/ladder.jpg)}
-.ill{background-image:url(/assets/terms_swing.webp);background-size:800% 100%}
+.pic{background-image:url(/assets/terms_swing.webp);background-size:800% 100%}
 </style>
 <script src="/analytics.js" defer></script>
 </head>
@@ -148,14 +149,14 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <span class="tape"></span>
 <p class="cardh"><span>SCORE CARD · SWING</span><span>PER STEP, 50/S</span></p>
 <ul class="terms">
-<li class="plus"><span class="ill" style="background-position: 0% 0"><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Beat your record</b><span class="w">+224</span><span class="d">Paid only for a new highest swing, forward and back separately, and squared, so big records pay most.</span><code>swing_<wbr>bidirectional_<wbr>peak_<wbr>progress</code></span></li>
-<li class="plus"><span class="ill" style="background-position: 14.29% 0"><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Seat height</b><span class="w">+8 → 16</span><span class="d">How high the seat is right now.</span><code>swing_<wbr>height_<wbr>reward</code></span></li>
-<li class="plus"><span class="ill" style="background-position: 28.57% 0"><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Height late in the run</b><span class="w">+24</span><span class="d">Height times how far into the run it is, squared: a big arc late beats an early fling.</span><code>swing_<wbr>late_<wbr>height_<wbr>reward</code></span></li>
-<li class="minus"><span class="ill" style="background-position: 42.86% 0"><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Twisting the seat, crossing the cords</b><span class="w">−18 → −36</span><code>swing_<wbr>attachment_<wbr>alignment_<wbr>penalty</code></span></li>
-<li class="minus"><span class="ill" style="background-position: 57.14% 0"><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Slack or overstretched cords</b><span class="w">−8 → −15</span><code>swing_<wbr>string_<wbr>slack_<wbr>penalty</code></span></li>
-<li class="minus"><span class="ill" style="background-position: 71.43% 0"><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Drifting sideways</b><span class="w">−3 → −6</span><span class="d">The swing has to stay in its plane.</span><code>swing_<wbr>lateral_<wbr>penalty</code></span></li>
-<li class="minus"><span class="ill" style="background-position: 85.71% 0"><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Jerky moves</b><span class="w">−0.03 → −0.05</span><code>action_<wbr>rate_<wbr>l2</code></span></li>
-<li class="gate"><span class="ill" style="background-position: 100% 0"><span class="sg" role="img" aria-label="rule">!</span></span><span class="tx"><b>Break the rules, lose the run</b><span class="w"></span><span class="d">Two bad steps in a row and every reward drops to zero for the rest of the run, while a debt keeps growing.</span><code>swing_<wbr>invalid_<wbr>episode_<wbr>debt</code></span></li>
+<li class="plus"><span class="ill"><span class="pic" style="background-position: 0% 0"></span><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Beat your record</b><span class="w">+224</span><span class="d">Paid only for a new highest swing, forward and back separately, and squared, so big records pay most.</span><code>swing_<wbr>bidirectional_<wbr>peak_<wbr>progress</code></span></li>
+<li class="plus"><span class="ill"><span class="pic" style="background-position: 14.29% 0"></span><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Seat height</b><span class="w">+8 → 16</span><span class="d">How high the seat is right now.</span><code>swing_<wbr>height_<wbr>reward</code></span></li>
+<li class="plus"><span class="ill"><span class="pic" style="background-position: 28.57% 0"></span><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Height late in the run</b><span class="w">+24</span><span class="d">Height times how far into the run it is, squared: a big arc late beats an early fling.</span><code>swing_<wbr>late_<wbr>height_<wbr>reward</code></span></li>
+<li class="minus"><span class="ill"><span class="pic" style="background-position: 42.86% 0"></span><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Twisting the seat, crossing the cords</b><span class="w">−18 → −36</span><code>swing_<wbr>attachment_<wbr>alignment_<wbr>penalty</code></span></li>
+<li class="minus"><span class="ill"><span class="pic" style="background-position: 57.14% 0"></span><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Slack or overstretched cords</b><span class="w">−8 → −15</span><code>swing_<wbr>string_<wbr>slack_<wbr>penalty</code></span></li>
+<li class="minus"><span class="ill"><span class="pic" style="background-position: 71.43% 0"></span><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Drifting sideways</b><span class="w">−3 → −6</span><span class="d">The swing has to stay in its plane.</span><code>swing_<wbr>lateral_<wbr>penalty</code></span></li>
+<li class="minus"><span class="ill"><span class="pic" style="background-position: 85.71% 0"></span><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Jerky moves</b><span class="w">−0.03 → −0.05</span><code>action_<wbr>rate_<wbr>l2</code></span></li>
+<li class="gate"><span class="ill"><span class="pic" style="background-position: 100% 0"></span><span class="sg" role="img" aria-label="rule">!</span></span><span class="tx"><b>Break the rules, lose the run</b><span class="w"></span><span class="d">Two bad steps in a row and every reward drops to zero for the rest of the run, while a debt keeps growing.</span><code>swing_<wbr>invalid_<wbr>episode_<wbr>debt</code></span></li>
 </ul>
 <p class="cardf">Arrows: weights that change as training goes on. Every run starts hanging perfectly still, and falling never ends one.</p>
 </div>

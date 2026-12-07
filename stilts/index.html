@@ -61,13 +61,14 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .pill{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;max-width:34em;padding:12px 16px;border-radius:10px;background:rgba(239,230,219,.07);box-shadow:inset 0 0 0 1px rgba(239,230,219,.14);font-size:15px;line-height:1.5;color:#d9cdbf}
 .pill svg{flex:0 0 16px;margin-top:3px}
 .scored{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start;padding-top:70px;padding-bottom:96px}
-.card{position:relative;background:#f6f1e7;color:#2f251d;padding:34px 36px 24px;box-sizing:border-box;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);transform:rotate(-.5deg)}
+.card{position:relative;--paper:#f6f1e7;background:var(--paper);color:#2f251d;padding:34px 36px 24px;box-sizing:border-box;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);transform:rotate(-.5deg)}
 .tape{position:absolute;top:-15px;left:50%;width:112px;height:32px;margin-left:-56px;background:rgba(242,232,206,.8);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-4deg);z-index:4}
 .cardh{display:flex;justify-content:space-between;gap:12px;margin:0;padding-bottom:12px;border-bottom:2px solid #2f251d;font:800 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#6f6053}
 .terms{list-style:none;margin:0;padding:0}
-.terms li{display:flex;align-items:center;gap:18px;padding:13px 0;border-bottom:1px dashed rgba(47,37,29,.3)}
-.ill{position:relative;flex:0 0 74px;height:74px;margin-left:4px;background-color:#fff;background-repeat:no-repeat;box-shadow:0 0 0 1px rgba(47,37,29,.22),0 1px 2px rgba(47,37,29,.18)}
-.sg{position:absolute;left:-7px;top:-7px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 17px/1 Inter,system-ui,sans-serif;color:#fff;box-shadow:0 1px 2px rgba(47,37,29,.35)}
+.terms li{display:flex;align-items:center;gap:18px;padding:10px 0;border-bottom:1px dashed rgba(47,37,29,.3)}
+.ill{position:relative;flex:0 0 80px;height:80px}
+.pic{position:absolute;inset:0;background-color:var(--paper);background-repeat:no-repeat;background-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.sg{position:absolute;left:-2px;top:-2px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 17px/1 Inter,system-ui,sans-serif;color:#fff;box-shadow:0 1px 2px rgba(47,37,29,.35)}
 .plus .sg{background:#2f7d4a}.minus .sg{background:#c2410c}.gate .sg{background:#5d4f43;font-size:14px}
 .tx{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:baseline}
 .terms b{font-size:17px;line-height:1.35}
@@ -98,11 +99,11 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .pnc strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;color:#fbf3ea}
 .pnc:hover strong{color:#f3a26f}
 @media (max-width:900px){.hero2,.scored,.along{grid-template-columns:minmax(0,1fr);gap:48px}.hero2 .line{max-width:440px;width:100%;justify-self:center}}
-@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.facts{grid-template-columns:minmax(0,1fr)}.card{padding:28px 20px 20px}.story{padding:28px 22px 24px}.pn{grid-template-columns:minmax(0,1fr);gap:28px}.pnc.next{justify-content:flex-start;text-align:left;flex-direction:row-reverse}.terms li{gap:14px;align-items:flex-start}.ill{flex-basis:58px;height:58px;margin-top:3px}.tx{grid-template-columns:minmax(0,1fr)}.terms .d,.terms code{grid-column:auto}.terms b{font-size:16px}.terms .w{margin-top:2px}.terms code{font-size:11px}}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.facts{grid-template-columns:minmax(0,1fr)}.card{padding:28px 20px 20px}.story{padding:28px 22px 24px}.pn{grid-template-columns:minmax(0,1fr);gap:28px}.pnc.next{justify-content:flex-start;text-align:left;flex-direction:row-reverse}.terms li{gap:14px;align-items:flex-start;padding:13px 0}.ill{flex-basis:62px;height:62px;margin-top:1px}.tx{grid-template-columns:minmax(0,1fr)}.terms .d,.terms code{grid-column:auto}.terms b{font-size:16px}.terms .w{margin-top:2px}.terms code{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.hang{animation:none}.pol .mv{animation:none !important;opacity:0 !important}}
 .ph-hero{background-image:url(/assets/stilts_big.jpg)}.ph-hero .mv{background-image:url(/assets/stilts_big_loop.webp)}
 .th-prev{background-image:url(/assets/chimney.jpg)}.th-next{background-image:url(/assets/swing.jpg)}
-.ill{background-image:url(/assets/terms_stilts.webp);background-size:900% 100%}
+.pic{background-image:url(/assets/terms_stilts.webp);background-size:900% 100%}
 </style>
 <script src="/analytics.js" defer></script>
 </head>
@@ -147,15 +148,15 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <span class="tape"></span>
 <p class="cardh"><span>SCORE CARD · STILTS</span><span>PER STEP, 50/S</span></p>
 <ul class="terms">
-<li class="plus"><span class="ill" style="background-position: 0% 0"><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Stay upright</b><span class="w">+3.0</span><code>upright</code></span></li>
-<li class="plus"><span class="ill" style="background-position: 12.5% 0"><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Walk at the commanded speed</b><span class="w">+2.5</span><code>track_<wbr>linear_<wbr>velocity</code></span></li>
-<li class="plus"><span class="ill" style="background-position: 25% 0"><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Real steps</b><span class="w">+2.0</span><span class="d">Each foot 0.125 to 0.3 s in the air, counted only while it's told to move.</span><code>air_<wbr>time</code></span></li>
-<li class="plus"><span class="ill" style="background-position: 37.5% 0"><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Turn as commanded</b><span class="w">+1.0</span><code>track_<wbr>angular_<wbr>velocity</code></span></li>
-<li class="plus"><span class="ill" style="background-position: 50% 0"><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Legs near their home pose</b><span class="w">+1.0</span><code>pose</code></span></li>
-<li class="minus"><span class="ill" style="background-position: 62.5% 0"><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Dragging the tips</b><span class="w">−2.0 / −0.25</span><span class="d">Swinging lower than 2 cm.</span><code>foot_<wbr>clearance · foot_<wbr>swing_<wbr>height</code></span></li>
-<li class="minus"><span class="ill" style="background-position: 75% 0"><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Sliding tips</b><span class="w">−0.15</span><code>foot_<wbr>slip</code></span></li>
-<li class="minus"><span class="ill" style="background-position: 87.5% 0"><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Wobbling</b><span class="w">−0.05 / −0.02</span><code>body_<wbr>ang_<wbr>vel · angular_<wbr>momentum</code></span></li>
-<li class="minus"><span class="ill" style="background-position: 100% 0"><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Jerky moves</b><span class="w">−0.02 → −0.2</span><code>action_<wbr>rate_<wbr>l2</code></span></li>
+<li class="plus"><span class="ill"><span class="pic" style="background-position: 0% 0"></span><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Stay upright</b><span class="w">+3.0</span><code>upright</code></span></li>
+<li class="plus"><span class="ill"><span class="pic" style="background-position: 12.5% 0"></span><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Walk at the commanded speed</b><span class="w">+2.5</span><code>track_<wbr>linear_<wbr>velocity</code></span></li>
+<li class="plus"><span class="ill"><span class="pic" style="background-position: 25% 0"></span><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Real steps</b><span class="w">+2.0</span><span class="d">Each foot 0.125 to 0.3 s in the air, counted only while it's told to move.</span><code>air_<wbr>time</code></span></li>
+<li class="plus"><span class="ill"><span class="pic" style="background-position: 37.5% 0"></span><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Turn as commanded</b><span class="w">+1.0</span><code>track_<wbr>angular_<wbr>velocity</code></span></li>
+<li class="plus"><span class="ill"><span class="pic" style="background-position: 50% 0"></span><span class="sg" role="img" aria-label="reward">+</span></span><span class="tx"><b>Legs near their home pose</b><span class="w">+1.0</span><code>pose</code></span></li>
+<li class="minus"><span class="ill"><span class="pic" style="background-position: 62.5% 0"></span><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Dragging the tips</b><span class="w">−2.0 / −0.25</span><span class="d">Swinging lower than 2 cm.</span><code>foot_<wbr>clearance · foot_<wbr>swing_<wbr>height</code></span></li>
+<li class="minus"><span class="ill"><span class="pic" style="background-position: 75% 0"></span><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Sliding tips</b><span class="w">−0.15</span><code>foot_<wbr>slip</code></span></li>
+<li class="minus"><span class="ill"><span class="pic" style="background-position: 87.5% 0"></span><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Wobbling</b><span class="w">−0.05 / −0.02</span><code>body_<wbr>ang_<wbr>vel · angular_<wbr>momentum</code></span></li>
+<li class="minus"><span class="ill"><span class="pic" style="background-position: 100% 0"></span><span class="sg" role="img" aria-label="penalty">&#8722;</span></span><span class="tx"><b>Jerky moves</b><span class="w">−0.02 → −0.2</span><code>action_<wbr>rate_<wbr>l2</code></span></li>
 </ul>
 <p class="cardf">A quarter of the time it's told to stand still, and now and then to turn on the spot. No shoves while it trains, and a try ends if it tilts past 70°.</p>
 </div>
