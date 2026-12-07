@@ -30,6 +30,10 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .kick{margin:0;font:800 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.2em;color:#f08a52}
 .body{margin:0;font-size:18px;line-height:1.65;color:#cdbfae;max-width:32em}
 .stk{display:inline-block;font-family:Anton,Impact,sans-serif;color:#fff;background:#e2661f;border-radius:.18em;padding:.08em .3em .14em;transform:rotate(-3deg);box-shadow:0 .14em .4em rgba(0,0,0,.5);text-shadow:.03em .06em 0 rgba(150,52,10,.6);line-height:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hint{display:none}
+@media (hover:hover){.hint.hover{display:inline}}
+@media (hover:none) and (min-width:641px){.hint.tap{display:inline}}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#e2661f;color:#fff;font:700 16px/1 Inter,system-ui,sans-serif;text-decoration:none}
 .btn:hover{background:#f07a35;color:#fff}
 .btn.ghost{background:transparent;color:#efe6db;box-shadow:inset 0 0 0 2px rgba(239,230,219,.7)}
@@ -121,17 +125,13 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <a href="https://github.com/Vottivott/microduck-playground">GitHub</a>
 </nav>
 </header>
-<section id="top" class="wrap" style="max-width: 1000px; padding-top: 56px; padding-bottom: 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
-<h1 class="ttl" style="font-size: clamp(60px, 8vw, 112px)">TEACHING A<br>ROBOT DUCK</h1>
-<span class="stk" style="font-size: clamp(48px, 6vw, 86px); margin-top: -4px">NEW SKILLS</span>
-<p class="body" style="margin-top: 10px; font-size: 19px">Microduck is a 25 cm open-source robot duck from Pollen Robotics. Every skill on this page was learned by trial and error in a physics simulator. Hover or tap a photo to watch it move.</p>
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px">
-<a class="btn" href="#skills">See the skills</a>
-<a class="btn ghost" href="https://github.com/Vottivott/microduck-playground">Code on GitHub</a>
-</div>
+<section id="top" class="wrap" style="max-width: 1000px; padding-top: 22px; padding-bottom: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+<h1 class="ttl" style="font-size: clamp(46px, 5.6vw, 82px)">TEACHING A ROBOT DUCK</h1>
+<span class="stk" style="font-size: clamp(36px, 4.2vw, 60px); margin-top: -8px">NEW SKILLS</span>
+<p class="body" style="margin-top: 6px; font-size: 18px; max-width: 44em">Microduck is a 25 cm open-source robot duck. Every skill below, six so far, was learned by trial and error in a physics simulator.<span class="hint hover"> Hover a photo to watch it move.</span><span class="hint tap"> Tap a photo to watch it move.</span></p>
 </section>
-<section id="skills" data-section="skills" class="wrap" style="padding-top: 84px; padding-bottom: 70px; display: flex; flex-direction: column; gap: 64px">
-<h2 class="kick" style="text-align: center">SIX SKILLS SO FAR</h2>
+<section id="skills" data-section="skills" class="wrap" style="padding-top: 30px; padding-bottom: 70px; display: flex; flex-direction: column; gap: 0">
+<h2 class="kick vh">Six skills so far</h2>
 <div style="display: flex; flex-direction: column; gap: 110px">
 <div class="line">
 <svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 500 74 1000 6" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
