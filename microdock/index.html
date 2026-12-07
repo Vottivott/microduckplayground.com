@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a MicroDock: Microduck Playground</title>
+<meta name="description" content="Build the MicroDock, an egg-shaped 3D-printed charging dock for Microduck: no screws or glue, the parts list, the print files and the 13 steps.">
+<link rel="canonical" href="https://microduckplayground.com/microdock/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Microduck Playground">
+<meta property="og:title" content="Build a MicroDock: Microduck Playground">
+<meta property="og:description" content="Build the MicroDock, an egg-shaped 3D-printed charging dock for Microduck: no screws or glue, the parts list, the print files and the 13 steps.">
+<meta property="og:url" content="https://microduckplayground.com/microdock/">
+<meta property="og:image" content="https://microduckplayground.com/assets/og/microdock.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17120f">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#17120f}
+a{color:#efe6db}a:hover{color:#f3a26f}
+.room{background-color:#17120f;background-image:radial-gradient(ellipse 75% 560px at 50% 0,rgba(205,78,36,.2),rgba(23,18,15,0) 72%);color:#efe6db;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding-left:48px;padding-right:48px;box-sizing:border-box}
+.ttl{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;color:#fbf3ea;text-shadow:.03em .08em 0 rgba(0,0,0,.65);line-height:.98;margin:0;text-wrap:balance}
+.kick{margin:0;font:800 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.2em;color:#f08a52}
+.body{margin:0;font-size:18px;line-height:1.65;color:#cdbfae;max-width:32em}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#e2661f;color:#fff;font:700 16px/1 Inter,system-ui,sans-serif;text-decoration:none}
+.btn:hover{background:#f07a35;color:#fff}
+.btn.ghost{background:transparent;color:#efe6db;box-shadow:inset 0 0 0 2px rgba(239,230,219,.7)}
+.btn.ghost:hover{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.nav a{text-decoration:none;color:#d9cdbf;font-weight:600;font-size:15px}
+.nav a:hover{color:#f3a26f}
+.line{position:relative;padding-top:6px}
+.string{position:absolute;left:-6%;width:112%;top:0;height:70px;overflow:visible}
+.hang{position:relative;transform-origin:50% 0;animation:sway 8s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+.peg{position:absolute;top:-22px;left:50%;width:12px;height:40px;margin-left:-6px;border-radius:3px;background:linear-gradient(90deg,#c9a074,#e1c19b 45%,#b48a5f);box-shadow:0 3px 5px rgba(0,0,0,.45);z-index:4}
+.peg::after{content:"";position:absolute;left:5px;top:6px;width:2px;height:28px;background:rgba(70,45,25,.55)}
+.pol{position:relative;display:block;width:100%;border:0;margin:0;font:inherit;color:inherit;text-align:center;background:#f6f2ea;padding:12px 12px 0;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.4);transform:rotate(var(--t,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.pol:focus-visible{outline:3px solid #e2661f;outline-offset:4px}
+.ph{position:relative;display:block;aspect-ratio:4/5;background-size:cover;background-position:center;overflow:hidden}
+.mv{position:absolute;inset:0;background-size:1200% 100%;background-repeat:no-repeat;opacity:1;animation:sm 1.5s steps(12,jump-none) infinite}
+.rock .mv{animation:sm 1.5s steps(12,jump-none) infinite alternate}
+.hold .mv{background-size:1600% 100%;animation:smhold 3.4s infinite}
+.paused .mv{animation-play-state:paused}
+.cap{display:flex;justify-content:space-between;align-items:center;font:700 14px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#4e4740;padding:16px 4px 18px}
+.cap i{font-style:normal;font-weight:600;letter-spacing:.04em;color:#8a7d70;font-size:12px}
+@keyframes sm{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes smhold{0%{background-position:0 0;animation-timing-function:steps(16,jump-none)}62%{background-position:100% 0}100%{background-position:100% 0}}
+.hero2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:84px;align-items:center;padding-top:44px;padding-bottom:96px}
+.back{font-weight:600;font-size:15px;text-decoration:none;color:#d9cdbf}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:10px 0 0;width:100%;max-width:36em}
+.facts div{border-top:2px solid rgba(239,230,219,.16);padding-top:14px}
+.facts dt{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1;color:#fbf3ea}
+.facts dd{margin:8px 0 0;font-size:14px;line-height:1.45;color:#bfb1a1}
+.pill{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;max-width:34em;padding:12px 16px;border-radius:10px;background:rgba(239,230,219,.07);box-shadow:inset 0 0 0 1px rgba(239,230,219,.14);font-size:15px;line-height:1.5;color:#d9cdbf}
+.pill svg{flex:0 0 16px;margin-top:3px}
+.scored{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start;padding-top:70px;padding-bottom:96px}
+.card{position:relative;background:#f6f1e7;color:#2f251d;padding:34px 36px 24px;box-sizing:border-box;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);transform:rotate(-.5deg)}
+.tape{position:absolute;top:-15px;left:50%;width:112px;height:32px;margin-left:-56px;background:rgba(242,232,206,.8);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-4deg);z-index:4}
+.cardh{display:flex;justify-content:space-between;gap:12px;margin:0;padding-bottom:12px;border-bottom:2px solid #2f251d;font:800 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#6f6053}
+.terms{list-style:none;margin:0;padding:0}
+.terms li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:baseline;padding:15px 0;border-bottom:1px dashed rgba(47,37,29,.3)}
+.sg{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1;text-align:center}
+.plus .sg{color:#2f7d4a}.minus .sg{color:#c2410c}.gate .sg{color:#7a6a5c;font-size:20px}
+.terms b{font-size:17px;line-height:1.35}
+.terms .w{font:600 13px/1 'IBM Plex Mono',ui-monospace,monospace;color:#5a4b3f;white-space:nowrap}
+.terms .d{grid-column:2/4;font-size:15px;line-height:1.55;color:#55473b}
+.terms code{grid-column:2/4;font:500 12px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#8f7f71;overflow-wrap:anywhere}
+.cardf{margin:16px 0 0;font-size:13px;line-height:1.5;color:#7a6a5c}
+.along{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start;padding-top:10px;padding-bottom:96px}
+.story{position:relative;background:#f3e6a6;color:#33291c;padding:34px 34px 30px;box-shadow:0 24px 36px -16px rgba(0,0,0,.75),0 2px 5px rgba(0,0,0,.35);transform:rotate(.7deg)}
+.story h3{margin:0 0 10px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1.05}
+.story p{margin:0;font-size:16px;line-height:1.65}
+.story p+p{margin-top:12px}
+.pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a62,#c2410c 60%,#7c2a0a);box-shadow:0 3px 4px rgba(0,0,0,.45)}
+.spec{display:flex;flex-direction:column;gap:18px}
+.spec dl{margin:0;display:flex;flex-direction:column;gap:0}
+.spec dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid rgba(239,230,219,.12)}
+.spec dt{color:#bfb1a1;font-size:15px}
+.spec dd{margin:0;font:600 14px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#fbf3ea;text-align:right}
+.links{display:flex;gap:14px;flex-wrap:wrap}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-top:56px;padding-bottom:110px;border-top:1px solid rgba(239,230,219,.12)}
+.pnc{display:flex;align-items:center;gap:22px;text-decoration:none;color:#efe6db}
+.pnc.next{justify-content:flex-end;text-align:right}
+.thumb{display:block;width:92px;flex:0 0 92px;background:#f6f2ea;padding:6px 6px 16px;box-sizing:border-box;box-shadow:0 14px 22px -10px rgba(0,0,0,.8);transform:rotate(-3deg);transition:transform .3s}
+.pnc.next .thumb{transform:rotate(3deg)}
+.pnc:hover .thumb{transform:rotate(0) scale(1.06)}
+.thumb span{display:block;aspect-ratio:4/5;background-size:cover;background-position:center}
+.pnc small{display:block;font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#f08a52;margin-bottom:8px}
+.pnc strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;color:#fbf3ea}
+.pnc:hover strong{color:#f3a26f}
+@media (max-width:900px){.hero2,.scored,.along{grid-template-columns:minmax(0,1fr);gap:48px}.hero2 .line{max-width:440px;width:100%;justify-self:center}}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.facts{grid-template-columns:minmax(0,1fr)}.card{padding:28px 20px 20px}.story{padding:28px 22px 24px}.pn{grid-template-columns:minmax(0,1fr);gap:28px}.pnc.next{justify-content:flex-start;text-align:left;flex-direction:row-reverse}.terms li{grid-template-columns:30px minmax(0,1fr) auto}}
+@media (prefers-reduced-motion:reduce){.hang{animation:none}.pol .mv{animation:none !important;opacity:0 !important}}
+.sun{position:relative;overflow:hidden;background:#cdbca8 url(/assets/wall.jpg) center/cover no-repeat;color:#3b2a1f}
+.sun::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(23,18,15,.30),rgba(23,18,15,0) 12%,rgba(23,18,15,0) 88%,rgba(23,18,15,.30))}
+.wallvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sunin{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:76px;align-items:center;padding-top:96px;padding-bottom:110px}
+.sun .kick{color:#8a3512}.sun .back{color:#5a4434}
+.out{color:#fffaf2;text-shadow:-.028em -.028em 0 #3b2a1f,.028em -.028em 0 #3b2a1f,-.028em .028em 0 #3b2a1f,.028em .028em 0 #3b2a1f,0 -.036em 0 #3b2a1f,0 .036em 0 #3b2a1f,-.036em 0 0 #3b2a1f,.036em 0 0 #3b2a1f,.05em .09em 0 rgba(59,42,31,.45)}
+.sun .pol{box-shadow:0 24px 36px -14px rgba(70,42,20,.6),0 2px 5px rgba(70,42,20,.3)}
+.lede{margin:0;font-size:19px;line-height:1.6;color:#3b2e25;max-width:30em}
+.sun .facts div{border-top-color:rgba(59,42,31,.25)}.sun .facts dt{color:#2f251d;text-shadow:none}.sun .facts dd{color:#4d3e32}
+.status{display:flex;gap:12px;align-items:flex-start;max-width:32em;margin:0;padding:14px 16px;background:rgba(251,246,236,.82);border-radius:10px;font-size:15px;line-height:1.5;color:#3b2e25}
+.status svg{flex:0 0 18px;margin-top:2px}
+.btn.dark{background:transparent;color:#2f251d;box-shadow:inset 0 0 0 2px rgba(47,37,29,.75)}
+.btn.dark:hover{color:#000;box-shadow:inset 0 0 0 2px #000;background:rgba(255,255,255,.25)}
+.mv1{position:absolute;inset:0;background-size:1200% 100%;background-repeat:no-repeat;opacity:0}
+.once1.on .mv1{opacity:1;animation:sm 1.8s steps(12,jump-none) 1 forwards}
+@media (hover:hover){.once1:hover .mv1{opacity:1;animation:sm 1.8s steps(12,jump-none) 1 forwards}}
+.ph-doze{background-image:url(/assets/dozing.jpg)}html.ready .ph-doze .mv1{background-image:url(/assets/dozing_loop.webp)}
+.ph-dock{background-image:url(/assets/charging_big.jpg)}html.ready .ph-dock .mv{background-image:url(/assets/charging_big_loop.webp)}
+.docks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:84px;align-items:center;padding-top:120px;padding-bottom:100px}
+.beats{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
+.beats li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px}
+.beats .num{font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1;color:#e2661f}
+.beats h3{margin:0 0 4px;font:700 17px/1.3 Inter,system-ui,sans-serif;color:#fbf3ea}
+.beats p{margin:0;font-size:16px;line-height:1.6;color:#bfb1a1}
+.need{padding-top:40px;padding-bottom:100px;display:flex;flex-direction:column;gap:44px}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;align-items:start}
+.card.b{transform:rotate(.6deg)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:13px 0;border-bottom:1px dashed rgba(47,37,29,.3)}
+.list b{font-size:16px;line-height:1.35}
+.list .v{font:600 13px/1.35 'IBM Plex Mono',ui-monospace,monospace;color:#5a4b3f;white-space:nowrap;text-align:right}
+.list .d{grid-column:1/3;font-size:14px;line-height:1.5;color:#5f5044;margin-top:3px}
+.tot{display:flex;justify-content:space-between;gap:12px;margin:0;padding-top:14px;font:700 14px/1.3 Inter,system-ui,sans-serif;color:#2f251d}
+.tot span:last-child{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.build{padding-top:30px;padding-bottom:100px;display:flex;flex-direction:column;gap:70px}
+.buildhead{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 56px;align-items:start}
+.pg{display:flex;flex-direction:column;gap:22px}
+.sheet{position:relative;display:block;background:#fff;padding:6px;box-shadow:0 26px 40px -16px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.4);transform:rotate(var(--t,0deg));transition:transform .3s}
+.sheet:hover{transform:rotate(0) scale(1.02)}
+.sheet img{display:block;width:100%;height:auto}
+.sheet .pin{top:-8px}
+.steps2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps2 li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;font-size:16px;line-height:1.55;color:#d9cdbf}
+.steps2 b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:#e2661f}
+.steps2 em{font-style:normal;color:#a89a8a;font-size:14px}
+.pg.fin{grid-column:1/3;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.nums{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start;padding-top:20px;padding-bottom:110px}
+.close2{display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:900px){.sunin,.docks,.cards2,.buildhead,.pages,.pg.fin,.nums{grid-template-columns:minmax(0,1fr);gap:48px}.pg.fin{grid-column:auto}.sunin{padding-top:72px;padding-bottom:88px}}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<div class="room">
+<header class="wrap" style="max-width: 1320px; padding-top: 26px; padding-bottom: 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap">
+<a href="/" style="font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: 0.03em; color: #f3ebe1; text-decoration: none">MICRODUCK PLAYGROUND</a>
+<nav class="nav" aria-label="Main" style="display: flex; gap: 12px 28px; flex-wrap: wrap">
+<a href="/#skills">Skills</a>
+<a href="/microdock/" aria-current="page" style="color: #f3a26f">MicroDock</a>
+<a href="/#learn">How it learns</a>
+<a href="https://github.com/Vottivott/microduck-playground">GitHub</a>
+</nav>
+</header>
+<section class="sun">
+<video class="wallvid" data-src="/assets/wall.mp4" poster="/assets/wall.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+<div class="wrap sunin">
+<div style="position: relative; width: 100%; max-width: 440px; justify-self: center">
+<span class="tape"></span>
+<button type="button" class="pol once1" style="--t: -2deg" data-play="doze" aria-pressed="false" aria-label="MicroDock: watch it doze off"><span class="ph ph-doze"><span class="mv1"></span></span><span class="cap" style="justify-content: center">MICRODOCK V3</span></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+<a class="back" href="/#microdock">&#8592; Home</a>
+<p class="kick">BUILD IT YOURSELF</p>
+<h1 class="ttl out" style="font-size: clamp(52px, 6vw, 88px)">BUILD A MICRODOCK</h1>
+<p class="lede">An egg-shaped charging dock, printed in one go: no screws, no glue. Its hood floats on springs printed in PLA, so the magnetic USB-C tip in the duck's back finds the adapter even when the duck sits a little off.</p>
+<dl class="facts">
+<div><dt>9 h 15 min</dt><dd>to print, six plates</dd></div>
+<div><dt>15 min</dt><dd>to put together</dd></div>
+<div><dt>0</dt><dd>screws or glue</dd></div>
+</dl>
+<div style="display: flex; gap: 14px; flex-wrap: wrap">
+<a class="btn" href="https://github.com/Vottivott/microduck-playground/tree/main/hardware/microdock-v3">Print files on GitHub</a>
+<a class="btn dark" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf">The manual (PDF)</a>
+</div>
+<p class="status"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#c2410c" stroke-width="1.6"></circle><path d="M9 5v5M9 12.4v.2" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"></path></svg><span>Docking works in simulation, 90 times out of 90. The dock itself is printed, assembled and tested by hand; the docking policy has not run on the real duck yet.</span></p>
+</div>
+</div>
+</section>
+<section class="wrap docks">
+<div class="line">
+<svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 500 52 1000 8" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+<div class="hang" style="margin-top: 26px"><span class="peg"></span>
+<div class="pol hold" style="--t: 1.5deg; cursor: default"><span class="ph ph-dock" role="img" aria-label="Microduck backs into the MicroDock"><span class="mv"></span></span><span class="cap" style="justify-content: center">DOCKING, IN SIMULATION</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+<p class="kick">HOW IT DOCKS</p>
+<h2 class="ttl" style="font-size: clamp(46px, 5vw, 72px)">SIT, SCOOT, CLICK</h2>
+<ol class="beats">
+<li><span class="num" aria-hidden="true">01</span><div><h3>It finds the tag</h3><p>The printed AprilTag on the egg tells the duck where its dock is.</p></div></li>
+<li><span class="num" aria-hidden="true">02</span><div><h3>It lines up</h3><p>It turns about 200 mm out, sits down and scoots backwards the last 6 to 9 cm.</p></div></li>
+<li><span class="num" aria-hidden="true">03</span><div><h3>The hood does the rest</h3><p>Flared walls steer it in, the hood rides up onto its back, and the magnetic tip snaps onto the adapter. The duck stops the moment USB power appears.</p></div></li>
+<li><span class="num" aria-hidden="true">04</span><div><h3>And off again</h3><p>Charged, it scoots out against the magnet in about 1.3 s, stands up and walks off.</p></div></li>
+</ol>
+<a class="btn ghost" href="/charging/">How it learned to dock</a>
+</div>
+</section>
+<section class="wrap need">
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<p class="kick">WHAT YOU NEED</p>
+<h2 class="ttl" style="font-size: clamp(46px, 5vw, 72px)">SIX PRINTS, FOUR PARTS</h2>
+</div>
+<div class="cards2">
+<div class="card">
+<span class="tape"></span>
+<p class="cardh"><span>TO PRINT · ONE OF EACH</span><span>TIME · PLA</span></p>
+<ul class="list">
+<li><b>Base</b><span class="v">2 h 8 min · 100 g</span><span class="d">As it sits.</span></li>
+<li><b>Front plate</b><span class="v">2 h 4 min · 89 g</span><span class="d">Face down, supports under the tag pocket.</span></li>
+<li><b>Dome</b><span class="v">2 h 31 min · 100 g</span><span class="d">Standing on its floor, with a brim.</span></li>
+<li><b>Spring stage</b><span class="v">40 min · 19 g</span><span class="d">Flat, no supports. These blades are the springs.</span></li>
+<li><b>Hood</b><span class="v">1 h 30 min · 48 g</span><span class="d">Upside down, with supports.</span></li>
+<li><b>Tag</b><span class="v">22 min · 9 g</span><span class="d">Black base first, then the white cells.</span></li>
+</ul>
+<p class="tot"><span>Six plates</span><span>~9 h 15 min · 365 g</span></p>
+<p class="cardf">Bambu Lab P1S, 0.4 mm nozzle, 0.20 mm Standard, PLA. The ready-made project is <a href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/print/microdock_v3_P1S.3mf" style="color: #9a4a17">microdock_v3_P1S.3mf</a>. Optional: a hood fit test (33 min, 13 g). Two 4 cm pieces of 1.75 mm filament make the pins.</p>
+</div>
+<div class="card b">
+<span class="tape" style="transform: rotate(3deg)"></span>
+<p class="cardh"><span>TO BUY · ONE OF EACH</span><span>ABOUT</span></p>
+<ul class="list">
+<li><b>Magnetic USB-C adapter, 2-pack</b><span class="v">€9–13</span><span class="d">24-pin and passes CC. One end goes in the hood, the tip in Microduck.</span></li>
+<li><b>90° USB-C adapter, "horizontal"</b><span class="v">€6</span><span class="d">goobay 74441. The vertical and U-shaped ones don't fit.</span></li>
+<li><b>USB-C cable</b><span class="v">€19</span><span class="d">Thin and flexible, plug at most 12.3 mm wide and 6.4 mm thick (Apple's 60 W, 1 m, fits).</span></li>
+<li><b>Phone charger</b><span class="v">€19</span><span class="d">Any will do, e.g. Apple 20 W.</span></li>
+</ul>
+<p class="tot"><span>In parts</span><span>~€55</span></p>
+<p class="cardf">Prices from November 2026; shop links are in the <a href="https://github.com/Vottivott/microduck-playground/tree/main/hardware/microdock-v3" style="color: #9a4a17">README</a>. You'll also want removable mounting tape and a knife.</p>
+</div>
+</div>
+</section>
+<section class="wrap build">
+<div class="buildhead">
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<p class="kick">PUT IT TOGETHER</p>
+<h2 class="ttl" style="font-size: clamp(46px, 5vw, 72px)">13 STEPS, ONE CLICK AT A TIME</h2>
+<p class="body">Everything snaps or slides together. The two filament pins are optional: leave one out if its part already sits firmly. The pages below come from the manual.</p>
+<a class="btn" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf">Download the manual (PDF)</a>
+</div>
+<a class="sheet" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf" style="--t: 2deg" aria-label="The manual's parts page"><span class="pin"></span><img src="/assets/manual_02.jpg" alt="The manual's What you need page: six printed parts, two filament pins, and the adapters, cable and charger"></a>
+</div>
+<div class="pages">
+<div class="pg"><a class="sheet" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf" style="--t: -1.5deg"><span class="pin"></span><img src="/assets/manual_03.jpg" alt="Manual page 3: the spring stage onto the front plate"></a>
+<ol class="steps2"><li><b aria-hidden="true">1</b><span>Lay the front plate face down and put the spring stage's post holes onto its two pegs.</span></li><li><b aria-hidden="true">2</b><span>Push a pin through the ear, the post and the far ear, then cut it flush. <em>Optional.</em></span></li></ol></div>
+<div class="pg"><a class="sheet" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf" style="--t: 1.2deg"><span class="pin"></span><img src="/assets/manual_04.jpg" alt="Manual page 4: the cable and adapters into the hood"></a>
+<ol class="steps2"><li><b aria-hidden="true">3</b><span>Plug the cable into the angle adapter, then the angle adapter into the back of the magnetic adapter.</span></li><li><b aria-hidden="true">4</b><span>Turn the hood upside down and lower the three in: magnetic face toward the flared end, cable out the side.</span></li><li><b aria-hidden="true">5</b><span>Press the stack down until it clicks.</span></li></ol></div>
+<div class="pg"><a class="sheet" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf" style="--t: 1deg"><span class="pin"></span><img src="/assets/manual_05.jpg" alt="Manual page 5: the hood's arm into the spring stage"></a>
+<ol class="steps2"><li><b aria-hidden="true">6</b><span>Turn the hood back over and push its arm through the front plate's window into the stage's carriage. It takes a firm push.</span></li><li><b aria-hidden="true">7</b><span>Push the second pin down through the crossbar, carriage and arm, then cut it flush. <em>Optional.</em></span></li></ol></div>
+<div class="pg"><a class="sheet" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf" style="--t: -1.2deg"><span class="pin"></span><img src="/assets/manual_06.jpg" alt="Manual page 6: the cable clip and the dome"></a>
+<ol class="steps2"><li><b aria-hidden="true">8</b><span>Press the cable into the clip in the egg's edge, leaving a loose loop of about 7 cm.</span></li><li><b aria-hidden="true">9</b><span>Put the dome on from behind and press until its five snaps click.</span></li></ol></div>
+<div class="pg"><a class="sheet" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf" style="--t: -1deg"><span class="pin"></span><img src="/assets/manual_07.jpg" alt="Manual page 7: the egg into the base and the tag"></a>
+<ol class="steps2"><li><b aria-hidden="true">10</b><span>Push the egg into the base's socket, hood facing out.</span></li><li><b aria-hidden="true">11</b><span>Cut the support out of the tag pocket and press the tag in, white cells out.</span></li></ol></div>
+<div class="pg"><a class="sheet" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf" style="--t: 1.5deg"><span class="pin"></span><img src="/assets/manual_08.jpg" alt="Manual page 8: routing the cable and checking the hood"></a>
+<ol class="steps2"><li><b aria-hidden="true">12</b><span>Run the cable along the floor to the charger, then check that the hood lifts, slides and springs back.</span></li></ol></div>
+<div class="pg fin"><a class="sheet" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf" style="--t: -1deg"><span class="pin"></span><img src="/assets/manual_09.jpg" alt="Manual page 9: the magnetic tip into Microduck, and done"></a>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<ol class="steps2"><li><b aria-hidden="true">13</b><span>Push the magnetic tip into Microduck's back USB-C port, stand the dock against a wall and tape the base down.</span></li></ol>
+<p class="body">That's the whole build. The duck pushes the dock when it backs in and pulls it when it leaves, so the tape matters.</p>
+</div></div>
+</div>
+</section>
+<section class="wrap nums">
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<p class="kick">THE NUMBERS</p>
+<h2 class="ttl" style="font-size: clamp(46px, 5vw, 72px)">SMALL, SOFT, PRECISE</h2>
+<p class="body">The springs let the hood give way instead of the duck. They're thin PLA blades in the spring stage, so they come off the printer with everything else.</p>
+<div class="close2"><a class="btn" href="https://github.com/Vottivott/microduck-playground/tree/main/hardware/microdock-v3">Everything on GitHub</a><a class="btn ghost" href="https://x.com/HannesVonEssen/status/2121314714525241573">Watch the video</a></div>
+</div>
+<div class="spec"><dl>
+<div><dt>The egg</dt><dd>254 mm tall, 181 mm wide</dd></div>
+<div><dt>Hood travel</dt><dd>15 mm up, 16 mm either side</dd></div>
+<div><dt>Spring stiffness</dt><dd>97 N/m up, 67 N/m sideways</dd></div>
+<div><dt>Tip at first touch (sim)</dt><dd>within 1 mm</dd></div>
+<div><dt>Docked (sim)</dt><dd>90 of 90</dd></div>
+<div><dt>Pulled free and walked off (sim)</dt><dd>90 of 90</dd></div>
+<div><dt>On the real duck</dt><dd>testing in progress</dd></div>
+</dl></div>
+</section>
+<footer style="background: #0f0c0a; color: #a89a8a">
+<div class="wrap" style="padding-top: 34px; padding-bottom: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; font-size: 14px">
+<span style="font-family: Anton, Impact, sans-serif; font-size: 20px; letter-spacing: 0.03em; color: #efe6db">MICRODUCK PLAYGROUND</span>
+<span>Experiments by Hannes von Essen. Microduck is an open-source robot by Pollen Robotics.</span>
+<span style="display: flex; gap: 20px"><a href="https://www.youtube.com/@HannesVonEssen" style="color: #f3a26f">YouTube</a><a href="https://github.com/Vottivott/microduck-playground" style="color: #f3a26f">GitHub</a></span>
+</div>
+</footer>
+</div>
+<script src="/site.js" defer></script>
+</body>
+</html>

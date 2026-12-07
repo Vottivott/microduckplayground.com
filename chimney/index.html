@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chimney: Microduck Playground</title>
+<meta name="description" content="It can&#x27;t jump up a shaft: its servos are too weak to launch it.">
+<link rel="canonical" href="https://microduckplayground.com/chimney/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Microduck Playground">
+<meta property="og:title" content="Chimney: Microduck Playground">
+<meta property="og:description" content="It can&#x27;t jump up a shaft: its servos are too weak to launch it.">
+<meta property="og:url" content="https://microduckplayground.com/chimney/">
+<meta property="og:image" content="https://microduckplayground.com/assets/og/chimney.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17120f">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#17120f}
+a{color:#efe6db}a:hover{color:#f3a26f}
+.room{background-color:#17120f;background-image:radial-gradient(ellipse 75% 560px at 50% 0,rgba(205,78,36,.2),rgba(23,18,15,0) 72%);color:#efe6db;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding-left:48px;padding-right:48px;box-sizing:border-box}
+.ttl{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;color:#fbf3ea;text-shadow:.03em .08em 0 rgba(0,0,0,.65);line-height:.98;margin:0;text-wrap:balance}
+.kick{margin:0;font:800 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.2em;color:#f08a52}
+.body{margin:0;font-size:18px;line-height:1.65;color:#cdbfae;max-width:32em}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#e2661f;color:#fff;font:700 16px/1 Inter,system-ui,sans-serif;text-decoration:none}
+.btn:hover{background:#f07a35;color:#fff}
+.btn.ghost{background:transparent;color:#efe6db;box-shadow:inset 0 0 0 2px rgba(239,230,219,.7)}
+.btn.ghost:hover{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.nav a{text-decoration:none;color:#d9cdbf;font-weight:600;font-size:15px}
+.nav a:hover{color:#f3a26f}
+.line{position:relative;padding-top:6px}
+.string{position:absolute;left:-6%;width:112%;top:0;height:70px;overflow:visible}
+.hang{position:relative;transform-origin:50% 0;animation:sway 8s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+.peg{position:absolute;top:-22px;left:50%;width:12px;height:40px;margin-left:-6px;border-radius:3px;background:linear-gradient(90deg,#c9a074,#e1c19b 45%,#b48a5f);box-shadow:0 3px 5px rgba(0,0,0,.45);z-index:4}
+.peg::after{content:"";position:absolute;left:5px;top:6px;width:2px;height:28px;background:rgba(70,45,25,.55)}
+.pol{position:relative;display:block;width:100%;border:0;margin:0;font:inherit;color:inherit;text-align:center;background:#f6f2ea;padding:12px 12px 0;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.4);transform:rotate(var(--t,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.pol:focus-visible{outline:3px solid #e2661f;outline-offset:4px}
+.ph{position:relative;display:block;aspect-ratio:4/5;background-size:cover;background-position:center;overflow:hidden}
+.mv{position:absolute;inset:0;background-size:1200% 100%;background-repeat:no-repeat;opacity:1;animation:sm 1.5s steps(12,jump-none) infinite}
+.rock .mv{animation:sm 1.5s steps(12,jump-none) infinite alternate}
+.hold .mv{background-size:1600% 100%;animation:smhold 3.4s infinite}
+.paused .mv{animation-play-state:paused}
+.cap{display:flex;justify-content:space-between;align-items:center;font:700 14px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#4e4740;padding:16px 4px 18px}
+.cap i{font-style:normal;font-weight:600;letter-spacing:.04em;color:#8a7d70;font-size:12px}
+@keyframes sm{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes smhold{0%{background-position:0 0;animation-timing-function:steps(16,jump-none)}62%{background-position:100% 0}100%{background-position:100% 0}}
+.hero2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:84px;align-items:center;padding-top:44px;padding-bottom:96px}
+.back{font-weight:600;font-size:15px;text-decoration:none;color:#d9cdbf}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:10px 0 0;width:100%;max-width:36em}
+.facts div{border-top:2px solid rgba(239,230,219,.16);padding-top:14px}
+.facts dt{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1;color:#fbf3ea}
+.facts dd{margin:8px 0 0;font-size:14px;line-height:1.45;color:#bfb1a1}
+.pill{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;max-width:34em;padding:12px 16px;border-radius:10px;background:rgba(239,230,219,.07);box-shadow:inset 0 0 0 1px rgba(239,230,219,.14);font-size:15px;line-height:1.5;color:#d9cdbf}
+.pill svg{flex:0 0 16px;margin-top:3px}
+.scored{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start;padding-top:70px;padding-bottom:96px}
+.card{position:relative;background:#f6f1e7;color:#2f251d;padding:34px 36px 24px;box-sizing:border-box;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);transform:rotate(-.5deg)}
+.tape{position:absolute;top:-15px;left:50%;width:112px;height:32px;margin-left:-56px;background:rgba(242,232,206,.8);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-4deg);z-index:4}
+.cardh{display:flex;justify-content:space-between;gap:12px;margin:0;padding-bottom:12px;border-bottom:2px solid #2f251d;font:800 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#6f6053}
+.terms{list-style:none;margin:0;padding:0}
+.terms li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:baseline;padding:15px 0;border-bottom:1px dashed rgba(47,37,29,.3)}
+.sg{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1;text-align:center}
+.plus .sg{color:#2f7d4a}.minus .sg{color:#c2410c}.gate .sg{color:#7a6a5c;font-size:20px}
+.terms b{font-size:17px;line-height:1.35}
+.terms .w{font:600 13px/1 'IBM Plex Mono',ui-monospace,monospace;color:#5a4b3f;white-space:nowrap}
+.terms .d{grid-column:2/4;font-size:15px;line-height:1.55;color:#55473b}
+.terms code{grid-column:2/4;font:500 12px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#8f7f71;overflow-wrap:anywhere}
+.cardf{margin:16px 0 0;font-size:13px;line-height:1.5;color:#7a6a5c}
+.along{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start;padding-top:10px;padding-bottom:96px}
+.story{position:relative;background:#f3e6a6;color:#33291c;padding:34px 34px 30px;box-shadow:0 24px 36px -16px rgba(0,0,0,.75),0 2px 5px rgba(0,0,0,.35);transform:rotate(.7deg)}
+.story h3{margin:0 0 10px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1.05}
+.story p{margin:0;font-size:16px;line-height:1.65}
+.story p+p{margin-top:12px}
+.pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a62,#c2410c 60%,#7c2a0a);box-shadow:0 3px 4px rgba(0,0,0,.45)}
+.spec{display:flex;flex-direction:column;gap:18px}
+.spec dl{margin:0;display:flex;flex-direction:column;gap:0}
+.spec dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid rgba(239,230,219,.12)}
+.spec dt{color:#bfb1a1;font-size:15px}
+.spec dd{margin:0;font:600 14px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#fbf3ea;text-align:right}
+.links{display:flex;gap:14px;flex-wrap:wrap}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-top:56px;padding-bottom:110px;border-top:1px solid rgba(239,230,219,.12)}
+.pnc{display:flex;align-items:center;gap:22px;text-decoration:none;color:#efe6db}
+.pnc.next{justify-content:flex-end;text-align:right}
+.thumb{display:block;width:92px;flex:0 0 92px;background:#f6f2ea;padding:6px 6px 16px;box-sizing:border-box;box-shadow:0 14px 22px -10px rgba(0,0,0,.8);transform:rotate(-3deg);transition:transform .3s}
+.pnc.next .thumb{transform:rotate(3deg)}
+.pnc:hover .thumb{transform:rotate(0) scale(1.06)}
+.thumb span{display:block;aspect-ratio:4/5;background-size:cover;background-position:center}
+.pnc small{display:block;font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#f08a52;margin-bottom:8px}
+.pnc strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;color:#fbf3ea}
+.pnc:hover strong{color:#f3a26f}
+@media (max-width:900px){.hero2,.scored,.along{grid-template-columns:minmax(0,1fr);gap:48px}.hero2 .line{max-width:440px;width:100%;justify-self:center}}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.facts{grid-template-columns:minmax(0,1fr)}.card{padding:28px 20px 20px}.story{padding:28px 22px 24px}.pn{grid-template-columns:minmax(0,1fr);gap:28px}.pnc.next{justify-content:flex-start;text-align:left;flex-direction:row-reverse}.terms li{grid-template-columns:30px minmax(0,1fr) auto}}
+@media (prefers-reduced-motion:reduce){.hang{animation:none}.pol .mv{animation:none !important;opacity:0 !important}}
+.ph-hero{background-image:url(/assets/chimney_big.jpg)}.ph-hero .mv{background-image:url(/assets/chimney_big_loop.webp)}
+.th-prev{background-image:url(/assets/charging.jpg)}.th-next{background-image:url(/assets/stilts.jpg)}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<div class="room">
+<header class="wrap" style="max-width: 1320px; padding-top: 26px; padding-bottom: 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap">
+<a href="/" style="font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: 0.03em; color: #f3ebe1; text-decoration: none">MICRODUCK PLAYGROUND</a>
+<nav class="nav" aria-label="Main" style="display: flex; gap: 12px 28px; flex-wrap: wrap">
+<a href="/#skills">Skills</a>
+<a href="/microdock/">MicroDock</a>
+<a href="/#learn">How it learns</a>
+<a href="https://github.com/Vottivott/microduck-playground">GitHub</a>
+</nav>
+</header>
+<section class="wrap hero2">
+<div class="line">
+<svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 500 52 1000 8" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+<div class="hang" style="margin-top: 26px"><span class="peg"></span>
+<button type="button" class="pol loop" style="--t: -1.5deg" data-pause aria-pressed="false" aria-label="Pause or play the stop-motion"><span class="ph ph-hero" role="img" aria-label="Microduck wedged in a narrow chimney, climbing"><span class="mv"></span></span><span class="cap">CHIMNEY<i>PAUSE</i></span></button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+<a class="back" href="/#skills">&#8592; All skills</a>
+<p class="kick">SKILL 5 OF 6 · CHIMNEY</p>
+<h1 class="ttl" style="font-size: clamp(54px, 6.4vw, 92px)">IT CHIMNEYS UP 3 METRES</h1>
+<p class="body">It can't jump up a shaft: its servos are too weak to launch it. So it chimneys, like a rock climber, with its back against one wall and its feet against the other, inching up by pressing and lifting in turn. Holding on is easy. Every step up risks a slide, and it knows nothing about the shaft except how wide it is.</p>
+<dl class="facts">
+<div><dt>3.16 m</dt><dd>climbed in 23 s</dd></div>
+<div><dt>12.5 cm</dt><dd>between the walls</dd></div>
+<div><dt>0.6 cm</dt><dd>what the untrained wedge managed in 2 s</dd></div>
+</dl>
+<p class="pill"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="#f08a52" stroke-width="1.5"></circle><path d="M8 4.6v4.2M8 10.9v.2" stroke="#f08a52" stroke-width="1.7" stroke-linecap="round"></path></svg><span>Simulation only, so far: not yet run on a real duck.</span></p>
+</div>
+</section>
+<section class="wrap scored">
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<p class="kick">HOW IT WAS SCORED</p>
+<h2 class="ttl" style="font-size: clamp(44px, 4.6vw, 64px)">ONLY NEW HEIGHTS PAY</h2>
+<p class="body">One term dominates: it's paid for reaching a new high point, but only while wedged. Hanging on pays nothing, and lunging for height it can't hold pays nothing either.</p>
+</div>
+<div class="card">
+<span class="tape"></span>
+<p class="cardh"><span>SCORE CARD · CHIMNEY</span><span>PER STEP, 50/S</span></p>
+<ul class="terms">
+<li class="plus"><span class="sg" aria-label="reward">+</span><b>New high point, while wedged</b><span class="w">+800</span><span class="d">Upright within 60°, braced across the gap.</span><code>climb_progress</code></li>
+<li class="plus"><span class="sg" aria-label="reward">+</span><b>Height</b><span class="w">+1.0</span><code>climb_height</code></li>
+<li class="plus"><span class="sg" aria-label="reward">+</span><b>Staying braced</b><span class="w">+0.05</span><code>climb_brace</code></li>
+<li class="minus"><span class="sg" aria-label="penalty">&#8722;</span><b>Falling</b><span class="w">−10, once</span><span class="d">Touching the floor, or sliding 12 cm below its best.</span><code>ch_fall_cost</code></li>
+<li class="minus"><span class="sg" aria-label="penalty">&#8722;</span><b>Stalling</b><span class="w">−0.5</span><span class="d">Every step after half a second without a new high.</span><code>ch_stall</code></li>
+<li class="minus"><span class="sg" aria-label="penalty">&#8722;</span><b>Slipping loose</b><span class="w">−0.3</span><span class="d">Every step it isn't wedged.</span><code>ch_slip</code></li>
+<li class="minus"><span class="sg" aria-label="penalty">&#8722;</span><b>Head on a wall</b><span class="w">−0.2</span><span class="d">To spare the neck servo.</span><code>ch_head</code></li>
+<li class="minus"><span class="sg" aria-label="penalty">&#8722;</span><b>Jerky moves</b><span class="w">−0.1 → −0.4</span><code>action_rate_l2</code></li>
+<li class="gate"><span class="sg" aria-label="condition">&#9675;</span><b>What counts as wedged</b><span class="w"></span><span class="d">Both feet on one wall, and some other part of it on the other.</span></li>
+</ul>
+<p class="cardf">Tries start anywhere from the floor to 3 m up, 40% of them from real hand-overs from the policy that gets it into the slot. Wall friction varies from 0.5 to 1.1.</p>
+</div>
+</section>
+<section class="wrap along">
+<div class="story">
+<span class="pin"></span>
+<p class="kick" style="color: #9a4a17; margin-bottom: 12px">ALONG THE WAY</p>
+<h3>HANGING ON IS NOT CLIMBING</h3>
+<p>The first score paid 150 for hanging still and 40 for climbing 5 cm. One run found the obvious answer: braced 98% of the time, no falls, 4 mm climbed in 6 s.</p>
+<p>A stall penalty fixed that, so the next run learned to lunge instead: it banked 14 cm of height mid-air, then fell. Now only height reached while wedged pays. In one test it missed the exit at the top and carried on to 5.9 m.</p>
+</div>
+<div class="spec">
+<p class="kick">THE TRAINING</p>
+<dl>
+<div><dt>Gap it trained on</dt><dd>11.5 to 14.5 cm</dd></div>
+<div><dt>Wall friction</dt><dd>0.5 to 1.1</dd></div>
+<div><dt>Network</dt><dd>PPO, 512-256-128</dd></div>
+<div><dt>Getting in, getting out</dt><dd>separate policies</dd></div>
+</dl>
+<div class="links">
+<a class="btn" href="https://github.com/Vottivott/microduck-playground/tree/main/experiments/chimney-climb">The chimney experiment</a>
+<a class="btn ghost" href="https://github.com/Vottivott/microduck-playground/blob/main/src/mjlab_microduck/tasks/microduck_chimney_env_cfg.py">Training config</a>
+</div>
+</div>
+</section>
+<nav class="wrap pn" aria-label="More skills">
+<a class="pnc" href="/charging/"><span class="thumb"><span class="th-prev"></span></span><span><small>PREVIOUS</small><strong>CHARGING</strong></span></a>
+<a class="pnc next" href="/stilts/"><span><small>NEXT</small><strong>STILTS</strong></span><span class="thumb"><span class="th-next"></span></span></a>
+</nav>
+<footer style="background: #0f0c0a; color: #a89a8a">
+<div class="wrap" style="padding-top: 34px; padding-bottom: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; font-size: 14px">
+<span style="font-family: Anton, Impact, sans-serif; font-size: 20px; letter-spacing: 0.03em; color: #efe6db">MICRODUCK PLAYGROUND</span>
+<span>Experiments by Hannes von Essen. Microduck is an open-source robot by Pollen Robotics.</span>
+<span style="display: flex; gap: 20px"><a href="https://www.youtube.com/@HannesVonEssen" style="color: #f3a26f">YouTube</a><a href="https://github.com/Vottivott/microduck-playground" style="color: #f3a26f">GitHub</a></span>
+</div>
+</footer>
+</div>
+<script src="/site.js" defer></script>
+</body>
+</html>

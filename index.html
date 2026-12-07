@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microduck Playground: teaching a robot duck new skills</title>
+<meta name="description" content="Microduck is a 25 cm open-source robot duck. Every skill here, from swinging and climbing to balancing on a basketball, was learned by trial and error in a physics simulator.">
+<link rel="canonical" href="https://microduckplayground.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Microduck Playground">
+<meta property="og:title" content="Microduck Playground: teaching a robot duck new skills">
+<meta property="og:description" content="Microduck is a 25 cm open-source robot duck. Every skill here, from swinging and climbing to balancing on a basketball, was learned by trial and error in a physics simulator.">
+<meta property="og:url" content="https://microduckplayground.com/">
+<meta property="og:image" content="https://microduckplayground.com/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17120f">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#17120f}
+a{color:#efe6db}a:hover{color:#f3a26f}
+.room{background-color:#17120f;background-image:radial-gradient(ellipse 75% 560px at 50% 0,rgba(205,78,36,.22),rgba(23,18,15,0) 72%);color:#efe6db;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding-left:48px;padding-right:48px;box-sizing:border-box}
+.ttl{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;color:#fbf3ea;text-shadow:.03em .08em 0 rgba(0,0,0,.65);line-height:.98;margin:0;text-wrap:balance}
+.kick{margin:0;font:800 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.2em;color:#f08a52}
+.body{margin:0;font-size:18px;line-height:1.65;color:#cdbfae;max-width:32em}
+.stk{display:inline-block;font-family:Anton,Impact,sans-serif;color:#fff;background:#e2661f;border-radius:.18em;padding:.08em .3em .14em;transform:rotate(-3deg);box-shadow:0 .14em .4em rgba(0,0,0,.5);text-shadow:.03em .06em 0 rgba(150,52,10,.6);line-height:1}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#e2661f;color:#fff;font:700 16px/1 Inter,system-ui,sans-serif;text-decoration:none}
+.btn:hover{background:#f07a35;color:#fff}
+.btn.ghost{background:transparent;color:#efe6db;box-shadow:inset 0 0 0 2px rgba(239,230,219,.7)}
+.btn.ghost:hover{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.nav a{text-decoration:none;color:#d9cdbf;font-weight:600;font-size:15px}
+.nav a:hover{color:#f3a26f}
+.line{position:relative;padding-top:6px}
+.string{position:absolute;left:-6%;width:112%;top:0;height:70px;overflow:visible}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
+.hang{position:relative;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.row .hang:nth-child(2){animation-duration:8.5s;animation-delay:-3s}
+.row .hang:nth-child(3){animation-duration:6.2s;animation-delay:-1.5s}
+@keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.peg{position:absolute;top:-22px;left:50%;width:12px;height:40px;margin-left:-6px;border-radius:3px;background:linear-gradient(90deg,#c9a074,#e1c19b 45%,#b48a5f);box-shadow:0 3px 5px rgba(0,0,0,.45);z-index:4}
+.peg::after{content:"";position:absolute;left:5px;top:6px;width:2px;height:28px;background:rgba(70,45,25,.55)}
+.pol{position:relative;display:block;width:100%;border:0;margin:0;font:inherit;color:inherit;text-align:center;background:#f6f2ea;padding:10px 10px 0;box-shadow:0 26px 40px -16px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.4);transform:rotate(var(--t,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.pol:focus-visible{outline:3px solid #e2661f;outline-offset:4px}
+.ph{position:relative;display:block;aspect-ratio:4/5;background-size:cover;background-position:center;overflow:hidden;filter:brightness(.74) saturate(.78) sepia(.15);transition:filter .6s ease}
+.ph.wide{aspect-ratio:5/4}
+.lit .ph{filter:none}
+.mv{position:absolute;inset:0;background-size:1200% 100%;background-repeat:no-repeat;opacity:0}
+.n16 .mv{background-size:1600% 100%}
+.cap{display:block;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#4e4740;padding:14px 0 16px}
+.lbl{margin:22px 0 0;font-size:15px;line-height:1.55;color:#bfb1a1;text-align:center}
+.lbl a{color:#f3a26f;font-weight:600;text-decoration:none;white-space:nowrap}
+.pol.on{transform:rotate(0deg) scale(1.05);z-index:3}
+.pol.on .ph{filter:none;animation:boil .5s steps(1,end) infinite}
+.pol.on .mv{opacity:1}
+.loop.on .mv{animation:sm 1.5s steps(12,jump-none) infinite}
+.rock.on .mv{animation:sm 1.5s steps(12,jump-none) infinite alternate}
+.once.on .mv{animation:sm 1.8s steps(12,jump-none) 1 forwards}
+.once.n16.on .mv{animation:sm 2s steps(16,jump-none) 1 forwards}
+@media (hover:hover){
+.pol:hover{transform:rotate(0deg) scale(1.05);z-index:3}
+.pol:hover .ph{filter:none;animation:boil .5s steps(1,end) infinite}
+.pol:hover .mv{opacity:1}
+.loop:hover .mv{animation:sm 1.5s steps(12,jump-none) infinite}
+.rock:hover .mv{animation:sm 1.5s steps(12,jump-none) infinite alternate}
+.once:hover .mv{animation:sm 1.8s steps(12,jump-none) 1 forwards}
+.once.n16:hover .mv{animation:sm 2s steps(16,jump-none) 1 forwards}
+}
+@media (hover:none){.ph{filter:none}}
+@keyframes sm{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes boil{0%{transform:translate(0,0)}25%{transform:translate(.6px,-.5px)}50%{transform:translate(-.5px,.3px)}75%{transform:translate(.3px,.6px)}}
+.ph-swing{background-image:url(/assets/swing.jpg)}html.ready .ph-swing .mv{background-image:url(/assets/swing_loop.webp)}
+.ph-ladder{background-image:url(/assets/ladder.jpg)}html.ready .ph-ladder .mv{background-image:url(/assets/ladder_loop.webp)}
+.ph-bb{background-image:url(/assets/basketball.jpg)}html.ready .ph-bb .mv{background-image:url(/assets/basketball_loop.webp)}
+.ph-dock{background-image:url(/assets/charging.jpg)}html.ready .ph-dock .mv{background-image:url(/assets/charging_loop.webp)}
+.ph-chimney{background-image:url(/assets/chimney.jpg)}html.ready .ph-chimney .mv{background-image:url(/assets/chimney_loop.webp)}
+.ph-stilts{background-image:url(/assets/stilts.jpg)}html.ready .ph-stilts .mv{background-image:url(/assets/stilts_loop.webp)}
+.ph-doze{background-image:url(/assets/dozing.jpg)}html.ready .ph-doze .mv{background-image:url(/assets/dozing_loop.webp)}
+.ph-practice{background-image:url(/assets/practice.jpg)}html.ready .ph-practice .mv{background-image:url(/assets/practice_loop.webp)}
+.sun{position:relative;overflow:hidden;background:#cdbca8 url(/assets/wall.jpg) center/cover no-repeat;color:#3b2a1f;box-shadow:0 -30px 90px rgba(240,190,140,.10)}
+.sun::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(23,18,15,.30),rgba(23,18,15,0) 12%,rgba(23,18,15,0) 88%,rgba(23,18,15,.30))}
+.wallvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sunin{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:76px;align-items:center;padding-top:112px;padding-bottom:120px}
+.sun .kick{color:#8a3512}
+.out{color:#fffaf2;text-shadow:-.028em -.028em 0 #3b2a1f,.028em -.028em 0 #3b2a1f,-.028em .028em 0 #3b2a1f,.028em .028em 0 #3b2a1f,0 -.036em 0 #3b2a1f,0 .036em 0 #3b2a1f,-.036em 0 0 #3b2a1f,.036em 0 0 #3b2a1f,.05em .09em 0 rgba(59,42,31,.45)}
+.sun .pol{box-shadow:0 24px 36px -14px rgba(70,42,20,.6),0 2px 5px rgba(70,42,20,.3)}
+.tape{position:absolute;top:-15px;left:50%;width:112px;height:32px;margin-left:-56px;background:rgba(242,232,206,.82);box-shadow:0 1px 3px rgba(60,40,20,.18);transform:rotate(-4deg);z-index:4}
+.note{position:relative;background:#fbf6ec;color:#3b2e25;padding:30px 32px 26px;max-width:30em;box-sizing:border-box;box-shadow:0 20px 30px -14px rgba(70,42,20,.5),0 2px 4px rgba(70,42,20,.2);transform:rotate(.8deg)}
+.note p{margin:0;font-size:17px;line-height:1.6}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:baseline;font-size:17px;line-height:1.5}
+.steps b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;color:#d55a17}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:80px;align-items:center}
+.beats{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:22px}
+.beats li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px}
+.beats .num{font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1;color:#e2661f}
+.beats h3{margin:0 0 4px;font:700 17px/1.3 Inter,system-ui,sans-serif;color:#fbf3ea}
+.beats p{margin:0;font-size:16px;line-height:1.6;color:#bfb1a1}
+.close{background-image:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(205,78,36,.16),rgba(23,18,15,0) 70%)}
+@media (max-width:900px){.row{gap:28px}.sunin,.split{grid-template-columns:minmax(0,1fr);gap:56px}.sunin{padding-top:84px;padding-bottom:92px}}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.row{grid-template-columns:minmax(0,1fr);row-gap:72px}.string{display:none}.row .hang{max-width:340px;width:100%;justify-self:center}.note{padding:26px 22px 22px}}
+@media (prefers-reduced-motion:reduce){.hang{animation:none}.pol .mv{animation:none !important;opacity:0 !important}.pol .ph{animation:none !important}}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+<div class="room">
+<header class="wrap" style="max-width: 1320px; padding-top: 26px; padding-bottom: 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap">
+<a href="#top" style="font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: 0.03em; color: #f3ebe1; text-decoration: none">MICRODUCK PLAYGROUND</a>
+<nav class="nav" aria-label="Main" style="display: flex; gap: 12px 28px; flex-wrap: wrap">
+<a href="#skills">Skills</a>
+<a href="#microdock">MicroDock</a>
+<a href="#learn">How it learns</a>
+<a href="https://github.com/Vottivott/microduck-playground">GitHub</a>
+</nav>
+</header>
+<section id="top" class="wrap" style="max-width: 1000px; padding-top: 56px; padding-bottom: 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<p class="kick">FRESH FROM THE SIMULATOR</p>
+<h1 class="ttl" style="font-size: clamp(60px, 8vw, 112px)">TEACHING A<br>ROBOT DUCK</h1>
+<span class="stk" style="font-size: clamp(48px, 6vw, 86px); margin-top: -4px">NEW SKILLS</span>
+<p class="body" style="margin-top: 10px; font-size: 19px">Microduck is a 25 cm open-source robot duck from Pollen Robotics. Every skill on this page was learned by trial and error in a physics simulator. Hover or tap a photo to watch it move.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px">
+<a class="btn" href="#skills">See the skills</a>
+<a class="btn ghost" href="https://github.com/Vottivott/microduck-playground">Code on GitHub</a>
+</div>
+</section>
+<section id="skills" class="wrap" style="padding-top: 84px; padding-bottom: 70px; display: flex; flex-direction: column; gap: 64px">
+<h2 class="kick" style="text-align: center">SIX SKILLS SO FAR</h2>
+<div style="display: flex; flex-direction: column; gap: 110px">
+<div class="line">
+<svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 500 74 1000 6" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+<div class="row">
+<div class="hang" style="margin-top: 20px"><span class="peg"></span><button type="button" class="pol loop" style="--t: -2deg" data-play="swing" aria-pressed="false" aria-label="Swing: play the stop-motion"><span class="ph ph-swing"><span class="mv"></span></span><span class="cap">SWING</span></button><p class="lbl">Pumps itself up on a swing from a dead stop, throwing its head and legs in time. <a href="/swing/">How it learned &#8594;</a></p></div>
+<div class="hang" style="margin-top: 36px"><span class="peg"></span><button type="button" class="pol loop" style="--t: 1.5deg" data-play="ladder" aria-pressed="false" aria-label="Ladder: play the stop-motion"><span class="ph ph-ladder"><span class="mv"></span></span><span class="cap">LADDER</span></button><p class="lbl">Climbs a steep ladder from the floor onto a desk, blind, with a foot lock it found on its own. <a href="/ladder/">How it learned &#8594;</a></p></div>
+<div class="hang" style="margin-top: 20px"><span class="peg"></span><button type="button" class="pol rock" style="--t: -1deg" data-play="bb" aria-pressed="false" aria-label="Basketball: play the stop-motion"><span class="ph ph-bb"><span class="mv"></span></span><span class="cap">BASKETBALL</span></button><p class="lbl">Balances on a basketball it never sees, by feel alone: its tilt, its joints and a short memory. <a href="/basketball/">How it learned &#8594;</a></p></div>
+</div>
+</div>
+<div class="line">
+<svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q 500 66 1000 4" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+<div class="row">
+<div class="hang" style="margin-top: 22px"><span class="peg"></span><button type="button" class="pol once n16" style="--t: 1deg" data-play="dock" aria-pressed="false" aria-label="Charging: watch it dock"><span class="ph ph-dock"><span class="mv"></span></span><span class="cap">CHARGING</span></button><p class="lbl">Sits down and scoots backwards into its egg-shaped dock until the magnetic charger clicks onto its back. <a href="/charging/">How it learned &#8594;</a></p></div>
+<div class="hang" style="margin-top: 34px"><span class="peg"></span><button type="button" class="pol loop" style="--t: -1.5deg" data-play="chimney" aria-pressed="false" aria-label="Chimney: play the stop-motion"><span class="ph ph-chimney"><span class="mv"></span></span><span class="cap">CHIMNEY</span></button><p class="lbl">Climbs a narrow chimney, bracing its back against one wall and its feet against the other. <a href="/chimney/">How it learned &#8594;</a></p></div>
+<div class="hang" style="margin-top: 16px"><span class="peg"></span><button type="button" class="pol loop" style="--t: 2deg" data-play="stilts" aria-pressed="false" aria-label="Stilts: play the stop-motion"><span class="ph ph-stilts"><span class="mv"></span></span><span class="cap">STILTS</span></button><p class="lbl">Walks on stilts from 10 cm all the way up to 2 m, eight times its own height. <a href="/stilts/">How it learned &#8594;</a></p></div>
+</div>
+</div>
+</div>
+</section>
+<section id="microdock" class="sun">
+<video class="wallvid" data-src="/assets/wall.mp4" poster="/assets/wall.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+<div class="wrap sunin">
+<div style="position: relative; width: 100%; max-width: 440px; justify-self: center">
+<span class="tape"></span>
+<button type="button" class="pol lit once" style="--t: -2deg" data-play="doze" aria-pressed="false" aria-label="MicroDock: watch it doze off"><span class="ph ph-doze"><span class="mv"></span></span><span class="cap">MICRODOCK</span></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<p class="kick">THE MICRODOCK</p>
+<h2 class="ttl out" style="font-size: clamp(52px, 5.8vw, 86px)">IT DOCKS ITSELF</h2>
+<div class="note">
+<span class="tape" style="left: 22%; transform: rotate(3deg)"></span>
+<p>A charging dock you can 3D-print at home, with no screws or glue. In simulation it docks 90 times out of 90:</p>
+<ol class="steps">
+<li><b aria-hidden="true">1</b><span>It sits down in front of the egg and scoots in backwards.</span></li>
+<li><b aria-hidden="true">2</b><span>The floating hood rides onto its back and a magnetic USB-C tip clicks into place.</span></li>
+<li><b aria-hidden="true">3</b><span>It stops the moment USB power appears.</span></li>
+</ol>
+<p style="margin-top: 14px; font-size: 14px; line-height: 1.5; color: #7a6656">The scoot has already run on a real Microduck. Docking a real one is next.</p>
+</div>
+<a class="btn" href="/microdock/">Build one: parts and steps</a>
+</div>
+</div>
+</section>
+<section id="learn" class="wrap split" style="padding-top: 130px; padding-bottom: 110px">
+<div>
+<div class="line">
+<svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 500 60 1000 8" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+<div class="hang" style="margin-top: 24px; animation: none">
+<span class="peg" style="left: 24%"></span><span class="peg" style="left: 76%"></span>
+<button type="button" class="pol once n16" data-play="practice" aria-pressed="false" aria-label="Practice runs: watch 64 tries spread out"><span class="ph wide ph-practice"><span class="mv"></span></span><span class="cap">64 PRACTICE RUNS</span></button>
+</div>
+</div>
+<p class="lbl">64 re-runs of the backwards scoot from one start, early in training. The bright spot is the ducks told to hold still; the orange one backs up straight. <a href="/charging/">The docking skill &#8594;</a></p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+<p class="kick">HOW IT LEARNS</p>
+<h2 class="ttl" style="font-size: clamp(48px, 5.2vw, 76px)">IT LEARNS BY TRYING</h2>
+<p class="body">Nobody shows it how. In a physics simulator, thousands of copies of the duck attempt a skill at once, and whatever scores better shapes the next round.</p>
+<ol class="beats">
+<li><span class="num" aria-hidden="true">01</span><div><h3>Practice</h3><p>4,096 simulated ducks train side by side in MuJoCo, a physics engine, falling as often as they need to.</p></div></li>
+<li><span class="num" aria-hidden="true">02</span><div><h3>Score</h3><p>Points for progress, penalties for jerky moves and hard landings, so what it learns comes out smooth.</p></div></li>
+<li><span class="num" aria-hidden="true">03</span><div><h3>Transfer</h3><p>The finished network is exported to run on the real duck: 14 servos, 50 decisions a second. So far the backwards scoot has made the jump; the rest live in simulation.</p></div></li>
+</ol>
+</div>
+</section>
+<section class="close">
+<div class="wrap" style="max-width: 900px; padding-top: 110px; padding-bottom: 130px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+<p class="kick">FOLLOW ALONG</p>
+<h2 class="ttl" style="font-size: clamp(46px, 5.4vw, 80px)">WHAT SHOULD IT<br>LEARN NEXT?</h2>
+<p class="body">New skills land on YouTube. The training code and the 3D-printable props, from the swing seat and the ladder to the stilts and the MicroDock, are open on GitHub.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px">
+<a class="btn" href="https://www.youtube.com/@HannesVonEssen">Follow on YouTube</a>
+<a class="btn ghost" href="https://github.com/Vottivott/microduck-playground">Code and print files</a>
+</div>
+</div>
+</section>
+<footer style="background: #0f0c0a; color: #a89a8a">
+<div class="wrap" style="padding-top: 34px; padding-bottom: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; font-size: 14px">
+<span style="font-family: Anton, Impact, sans-serif; font-size: 20px; letter-spacing: 0.03em; color: #efe6db">MICRODUCK PLAYGROUND</span>
+<span>Experiments by Hannes von Essen. Microduck is an open-source robot by Pollen Robotics.</span>
+<span style="display: flex; gap: 20px"><a href="https://www.youtube.com/@HannesVonEssen" style="color: #f3a26f">YouTube</a><a href="https://github.com/Vottivott/microduck-playground" style="color: #f3a26f">GitHub</a></span>
+</div>
+</footer>
+</div>
+<script src="/site.js" defer></script>
+</body>
+</html>
