@@ -61,17 +61,20 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .pill{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;max-width:34em;padding:12px 16px;border-radius:10px;background:rgba(239,230,219,.07);box-shadow:inset 0 0 0 1px rgba(239,230,219,.14);font-size:15px;line-height:1.5;color:#d9cdbf}
 .pill svg{flex:0 0 16px;margin-top:3px}
 .scored{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start;padding-top:70px;padding-bottom:96px}
-.card{position:relative;background:#f6f1e7;color:#2f251d;padding:34px 36px 24px;box-sizing:border-box;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);transform:rotate(-.5deg)}
+.card{position:relative;--paper:#f6f1e7;background:var(--paper);color:#2f251d;padding:34px 36px 24px;box-sizing:border-box;box-shadow:0 30px 46px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);transform:rotate(-.5deg)}
 .tape{position:absolute;top:-15px;left:50%;width:112px;height:32px;margin-left:-56px;background:rgba(242,232,206,.8);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-4deg);z-index:4}
 .cardh{display:flex;justify-content:space-between;gap:12px;margin:0;padding-bottom:12px;border-bottom:2px solid #2f251d;font:800 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.18em;color:#6f6053}
 .terms{list-style:none;margin:0;padding:0}
-.terms li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:baseline;padding:15px 0;border-bottom:1px dashed rgba(47,37,29,.3)}
-.sg{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1;text-align:center}
-.plus .sg{color:#2f7d4a}.minus .sg{color:#c2410c}.gate .sg{color:#7a6a5c;font-size:20px}
+.terms li{display:flex;align-items:center;gap:18px;padding:10px 0;border-bottom:1px dashed rgba(47,37,29,.3)}
+.ill{position:relative;flex:0 0 80px;height:80px}
+.pic{position:absolute;inset:0;background-color:var(--paper);background-repeat:no-repeat;background-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.sg{position:absolute;left:-2px;top:-2px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 17px/1 Inter,system-ui,sans-serif;color:#fff;box-shadow:0 1px 2px rgba(47,37,29,.35)}
+.plus .sg{background:#2f7d4a}.minus .sg{background:#c2410c}.gate .sg{background:#5d4f43;font-size:14px}
+.tx{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:baseline}
 .terms b{font-size:17px;line-height:1.35}
 .terms .w{font:600 13px/1 'IBM Plex Mono',ui-monospace,monospace;color:#5a4b3f;white-space:nowrap}
-.terms .d{grid-column:2/4;font-size:15px;line-height:1.55;color:#55473b}
-.terms code{grid-column:2/4;font:500 12px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#8f7f71;overflow-wrap:anywhere}
+.terms .d{grid-column:1/3;font-size:15px;line-height:1.55;color:#55473b}
+.terms code{grid-column:1/3;font:500 12px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#8f7f71;overflow-wrap:anywhere}
 .cardf{margin:16px 0 0;font-size:13px;line-height:1.5;color:#7a6a5c}
 .along{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start;padding-top:10px;padding-bottom:96px}
 .story{position:relative;background:#f3e6a6;color:#33291c;padding:34px 34px 30px;box-shadow:0 24px 36px -16px rgba(0,0,0,.75),0 2px 5px rgba(0,0,0,.35);transform:rotate(.7deg)}
@@ -96,7 +99,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .pnc strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;color:#fbf3ea}
 .pnc:hover strong{color:#f3a26f}
 @media (max-width:900px){.hero2,.scored,.along{grid-template-columns:minmax(0,1fr);gap:48px}.hero2 .line{max-width:440px;width:100%;justify-self:center}}
-@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.facts{grid-template-columns:minmax(0,1fr)}.card{padding:28px 20px 20px}.story{padding:28px 22px 24px}.pn{grid-template-columns:minmax(0,1fr);gap:28px}.pnc.next{justify-content:flex-start;text-align:left;flex-direction:row-reverse}.terms li{grid-template-columns:30px minmax(0,1fr) auto}}
+@media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.facts{grid-template-columns:minmax(0,1fr)}.card{padding:28px 20px 20px}.story{padding:28px 22px 24px}.pn{grid-template-columns:minmax(0,1fr);gap:28px}.pnc.next{justify-content:flex-start;text-align:left;flex-direction:row-reverse}.terms li{gap:14px;align-items:flex-start;padding:13px 0}.ill{flex-basis:62px;height:62px;margin-top:1px}.tx{grid-template-columns:minmax(0,1fr)}.terms .d,.terms code{grid-column:auto}.terms b{font-size:16px}.terms .w{margin-top:2px}.terms code{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.hang{animation:none}.pol .mv{animation:none !important;opacity:0 !important}}
 .sun{position:relative;overflow:hidden;background:#cdbca8 url(/assets/wall.jpg) center/cover no-repeat;color:#3b2a1f}
 .sun::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(23,18,15,.30),rgba(23,18,15,0) 12%,rgba(23,18,15,0) 88%,rgba(23,18,15,.30))}
@@ -185,7 +188,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <a class="btn" href="https://github.com/Vottivott/microduck-playground/tree/main/hardware/microdock-v3">Print files on GitHub</a>
 <a class="btn dark" href="https://github.com/Vottivott/microduck-playground/blob/main/hardware/microdock-v3/media/microdock_v3_assembly.pdf">The manual (PDF)</a>
 </div>
-<p class="status"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#c2410c" stroke-width="1.6"></circle><path d="M9 5v5M9 12.4v.2" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"></path></svg><span>Docking works in simulation, 90 times out of 90. The dock itself is printed, assembled and tested by hand; the docking policy has not run on the real duck yet.</span></p>
+<p class="status"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#c2410c" stroke-width="1.6"></circle><path d="M9 5v5M9 12.4v.2" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"></path></svg><span>Docking works in simulation, 90 times out of 90. The dock itself is printed, assembled and tested by hand, and the scooting policy has been verified on a real Microduck. A real duck docking into a real dock is next.</span></p>
 </div>
 </div>
 </section>
@@ -286,7 +289,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <div><dt>Tip at first touch (sim)</dt><dd>within 1 mm</dd></div>
 <div><dt>Docked (sim)</dt><dd>90 of 90</dd></div>
 <div><dt>Pulled free and walked off (sim)</dt><dd>90 of 90</dd></div>
-<div><dt>On the real duck</dt><dd>testing in progress</dd></div>
+<div><dt>On a real duck</dt><dd>scoot verified, docking next</dd></div>
 </dl></div>
 </section>
 <footer style="background: #0f0c0a; color: #a89a8a">
