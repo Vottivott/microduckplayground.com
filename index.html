@@ -65,6 +65,8 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .rock.on .mv{animation:sm 1.5s steps(12,jump-none) infinite alternate}
 .once.on .mv{animation:smh12 2.4s infinite}
 .once.n16.on .mv{animation:smh16 3.1s infinite}
+.dock .mv{background-size:800% 700%}
+.dock.on .mv{animation:dock 5.80s step-end infinite}
 @media (hover:hover){
 .pol:hover{transform:rotate(0deg) scale(1.05);z-index:3}
 .pol:hover .ph{filter:none;animation:boil .5s steps(1,end) infinite}
@@ -73,10 +75,12 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .rock:hover .mv{animation:sm 1.5s steps(12,jump-none) infinite alternate}
 .once:hover .mv{animation:smh12 2.4s infinite}
 .once.n16:hover .mv{animation:smh16 3.1s infinite}
+.dock:hover .mv{animation:dock 5.80s step-end infinite}
 }
 @media (hover:none){.ph{filter:none}}
 @keyframes sm{from{background-position:0 0}to{background-position:100% 0}}
 @keyframes smh12{0%{background-position:0 0;animation-timing-function:steps(12,jump-none)}64%{background-position:100% 0}100%{background-position:100% 0}}
+@keyframes dock{0.000%{background-position:0% 0%}1.431%{background-position:14.29% 0%}2.863%{background-position:28.57% 0%}4.294%{background-position:42.86% 0%}5.725%{background-position:57.14% 0%}7.156%{background-position:71.43% 0%}8.588%{background-position:85.71% 0%}10.019%{background-position:100% 0%}11.450%{background-position:0% 16.67%}12.882%{background-position:14.29% 16.67%}14.313%{background-position:28.57% 16.67%}15.744%{background-position:42.86% 16.67%}17.175%{background-position:57.14% 16.67%}18.607%{background-position:71.43% 16.67%}20.038%{background-position:85.71% 16.67%}21.469%{background-position:100% 16.67%}22.901%{background-position:0% 33.33%}24.332%{background-position:14.29% 33.33%}25.763%{background-position:28.57% 33.33%}27.194%{background-position:42.86% 33.33%}28.626%{background-position:57.14% 33.33%}30.057%{background-position:71.43% 33.33%}31.488%{background-position:85.71% 33.33%}32.919%{background-position:100% 33.33%}34.351%{background-position:0% 50%}35.782%{background-position:14.29% 50%}37.213%{background-position:28.57% 50%}38.645%{background-position:42.86% 50%}40.076%{background-position:57.14% 50%}41.507%{background-position:71.43% 50%}42.938%{background-position:85.71% 50%}44.370%{background-position:100% 50%}45.801%{background-position:0% 66.67%}47.232%{background-position:14.29% 66.67%}48.664%{background-position:28.57% 66.67%}50.095%{background-position:42.86% 66.67%}51.526%{background-position:57.14% 66.67%}52.957%{background-position:71.43% 66.67%}54.389%{background-position:85.71% 66.67%}55.820%{background-position:100% 66.67%}57.251%{background-position:0% 83.33%}58.683%{background-position:14.29% 83.33%}60.114%{background-position:28.57% 83.33%}61.545%{background-position:42.86% 83.33%}62.976%{background-position:57.14% 83.33%}64.408%{background-position:71.43% 83.33%}65.839%{background-position:85.71% 83.33%}67.270%{background-position:100% 83.33%}68.702%{background-position:0% 100%}70.133%{background-position:14.29% 100%}71.564%{background-position:28.57% 100%}72.995%{background-position:42.86% 100%}74.427%{background-position:57.14% 100%}100%{background-position:57.14% 100%}}
 @keyframes smh16{0%{background-position:0 0;animation-timing-function:steps(16,jump-none)}64%{background-position:100% 0}100%{background-position:100% 0}}
 @keyframes boil{0%{transform:translate(0,0)}25%{transform:translate(.6px,-.5px)}50%{transform:translate(-.5px,.3px)}75%{transform:translate(.3px,.6px)}}
 .ph-swing{background-image:url(/assets/swing.jpg)}html.ready .ph-swing .mv{background-image:url(/assets/swing_loop.webp)}
@@ -143,7 +147,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <div class="line">
 <svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q 500 66 1000 4" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
 <div class="row">
-<div class="hang" style="margin-top: 22px"><span class="peg"></span><a class="pol once n16" style="--t: 1deg" href="/charging/" data-play="charging" aria-label="Charging: how it learned to dock"><span class="ph ph-dock"><span class="mv"></span></span><span class="cap">CHARGING</span></a><p class="lbl">Sits down and scoots backwards into its egg-shaped dock until the magnetic charger clicks onto its back. <a href="/charging/">How it learned &#8594;</a></p></div>
+<div class="hang" style="margin-top: 22px"><span class="peg"></span><a class="pol dock" style="--t: 1deg" href="/charging/" data-play="charging" aria-label="Charging: how it learned to dock"><span class="ph ph-dock"><span class="mv"></span></span><span class="cap">CHARGING</span></a><p class="lbl">Sits down and scoots backwards into its egg-shaped dock until the magnetic charger clicks onto its back. <a href="/charging/">How it learned &#8594;</a></p></div>
 <div class="hang" style="margin-top: 34px"><span class="peg"></span><a class="pol loop" style="--t: -1.5deg" href="/chimney/" data-play="chimney" aria-label="Chimney: how it learned"><span class="ph ph-chimney"><span class="mv"></span></span><span class="cap">CHIMNEY</span></a><p class="lbl">Climbs a narrow chimney, bracing its back against one wall and its feet against the other. <a href="/chimney/">How it learned &#8594;</a></p></div>
 <div class="hang" style="margin-top: 16px"><span class="peg"></span><a class="pol loop" style="--t: 2deg" href="/stilts/" data-play="stilts" aria-label="Stilts: how it learned"><span class="ph ph-stilts"><span class="mv"></span></span><span class="cap">STILTS</span></a><p class="lbl">Walks on stilts from 10 cm all the way up to 2 m, eight times its own height. <a href="/stilts/">How it learned &#8594;</a></p></div>
 </div>
