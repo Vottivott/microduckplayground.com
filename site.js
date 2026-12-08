@@ -62,10 +62,59 @@
     if (!('IntersectionObserver' in window)) return go();
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else if (v.getAttribute('src')) v.pause(); }); }, { rootMargin: '300px 0px' }).observe(v);
   });
-  d.addEventListener('click', function (e) {                         // where visitors go: the channel, the repo, the models
+  var buy = d.querySelector('[data-buy]');                           // the MicroDock page's buyer's guide: the visitor's country
+  if (buy) {                                                         //  (the time zone, then a language's region; a pick is remembered)
+    var sel = buy.querySelector('[data-buy-cc]'), blocks = buy.querySelectorAll('[data-cc]'), have = {};
+    blocks.forEach(function (b) { have[b.getAttribute('data-cc')] = 1; });
+    var EUC = /^(AT|BE|LU|IE|PT|PL|CZ|SK|HU|SI|HR|GR|BG|RO|LT|LV|EE|MT|CY)$/;
+    function guess() {
+      var tz = '', langs = [];
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var Z = {'Europe/Stockholm': 'SE', 'Europe/Oslo': 'NO', 'Arctic/Longyearbyen': 'NO', 'Europe/Copenhagen': 'DK', 'Europe/Helsinki': 'FI',
+               'Europe/Mariehamn': 'FI', 'Europe/Berlin': 'DE', 'Europe/Busingen': 'DE', 'Europe/Paris': 'FR', 'Europe/Amsterdam': 'NL',
+               'Europe/Rome': 'IT', 'Europe/Madrid': 'ES', 'Atlantic/Canary': 'ES', 'Africa/Ceuta': 'ES', 'Europe/London': 'GB',
+               'Asia/Tokyo': 'JP', 'Pacific/Honolulu': 'US'};
+      if (Z[tz]) return Z[tz];
+      if (/^Australia\//.test(tz)) return 'AU';
+      if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Swift_Current|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston|Iqaluit|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Blanc-Sablon|Montreal|Thunder_Bay|Nipigon|Rainy_River|Yellowknife)$/.test(tz)) return 'CA';
+      if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Nome|Yakutat|Metlakatla|Adak|Boise|Detroit|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)$/.test(tz)) return 'US';
+      if (/^Europe\/(Vienna|Brussels|Luxembourg|Dublin|Lisbon|Warsaw|Prague|Bratislava|Budapest|Ljubljana|Zagreb|Athens|Sofia|Bucharest|Vilnius|Riga|Tallinn|Malta|Nicosia)$/.test(tz) ||
+          /^(Atlantic\/(Madeira|Azores)|Asia\/(Nicosia|Famagusta))$/.test(tz)) return 'EU';
+      try { langs = navigator.languages || [navigator.language]; } catch (e) {}
+      if (!tz || /^(UTC|Etc\/)/.test(tz)) for (var i = 0; i < langs.length; i++) {      // (no usable time zone: a language's region, not en-US's)
+        var m = /-([A-Za-z]{2})$/.exec(langs[i] || ''), r = m ? m[1].toUpperCase() : '';
+        if (r === 'UK') r = 'GB';
+        if (r && r !== 'US' && have[r]) return r;
+        if (EUC.test(r)) return 'EU';
+      }
+      return 'XX';
+    }
+    function show(cc) { blocks.forEach(function (b) { b.hidden = b.getAttribute('data-cc') !== cc; }); sel.value = cc; buy.setAttribute('data-shown', cc); }
+    var cc0 = null;
+    try { cc0 = localStorage.getItem('mp_cc'); } catch (e) {}
+    show(cc0 && have[cc0] ? cc0 : guess());
+    sel.addEventListener('change', function () {
+      show(sel.value); try { localStorage.setItem('mp_cc', sel.value); } catch (e) {}
+      track('buy_country', { country: sel.value });
+    });
+  }
+  d.querySelectorAll('form[data-notify]').forEach(function (f) {    // "email me when it's verified": straight to MailerLite (its double opt-in)
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var b = f.querySelector('button'), nl = f.querySelector('input[name="groups[]"]');
+      if (b) b.disabled = true;
+      fetch(f.action, { method: 'POST', mode: 'no-cors', body: new FormData(f) }).then(function () {
+        f.querySelectorAll('input[type=email],button,.nl').forEach(function (x) { x.hidden = true; });
+        var ok = f.querySelector('.done'); if (ok) ok.hidden = false;
+        track('notify_signup', { country: (f.querySelector('input[name="fields[country]"]') || {}).value, newsletter: !!(nl && nl.checked) });
+      }).catch(function () { if (b) b.disabled = false; });
+    });
+  });
+  d.addEventListener('click', function (e) {                         // where visitors go: the channel, the repo, the models, the shops
     var l = e.target.closest ? e.target.closest('a[href^="http"]') : null; if (!l) return;
     var h = l.hostname.replace(/^www\./, ''), to = /youtube\./.test(h) ? 'youtube' : /github\./.test(h) ? 'github' : /huggingface\./.test(h) ? 'huggingface' : /(^|\.)x\.com$/.test(h) ? 'x' : h;
-    track('link_out', { to: to, link: (l.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), href: l.href });
+    var p = { to: to, link: (l.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), href: l.href }, blk = l.closest('[data-cc]');
+    if (blk) p.country = blk.getAttribute('data-cc');                  // (a shop in the buyer's guide: for which country)
+    track('link_out', p);
   });
   if ('IntersectionObserver' in window) {                            // how far they read: each section once, when its top reaches 60% of the screen
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); track('section_viewed', { section: e.target.getAttribute('data-section') }); }); }, { rootMargin: '0px 0px -40% 0px' });
