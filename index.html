@@ -67,6 +67,8 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .once.n16.on .mv{animation:smh16 3.1s infinite}
 .dock .mv{background-size:800% 700%}
 .dock.on .mv{animation:dock 4.95s step-end infinite}
+.dock.on .ph{animation:dockshake 4.95s step-end infinite}
+.doze.on .ph{animation:dozeshake 2.40s step-end infinite}
 @media (hover:hover){
 .pol:hover{transform:rotate(0deg) scale(1.05);z-index:3}
 .pol:hover .ph{filter:none;animation:boil .5s steps(1,end) infinite}
@@ -76,12 +78,16 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 .once:hover .mv{animation:smh12 2.4s infinite}
 .once.n16:hover .mv{animation:smh16 3.1s infinite}
 .dock:hover .mv{animation:dock 4.95s step-end infinite}
+.dock:hover .ph{animation:dockshake 4.95s step-end infinite}
+.doze:hover .ph{animation:dozeshake 2.40s step-end infinite}
 }
 @media (hover:none){.ph{filter:none}}
 @keyframes sm{from{background-position:0 0}to{background-position:100% 0}}
 @keyframes smh12{0%{background-position:0 0;animation-timing-function:steps(12,jump-none)}64%{background-position:100% 0}100%{background-position:100% 0}}
 @keyframes dock{0.000%{background-position:0% 0%}2.688%{background-position:14.29% 0%}5.376%{background-position:28.57% 0%}8.064%{background-position:42.86% 0%}9.418%{background-position:57.14% 0%}10.772%{background-position:71.43% 0%}12.126%{background-position:85.71% 0%}13.480%{background-position:100% 0%}14.834%{background-position:0% 16.67%}16.188%{background-position:14.29% 16.67%}17.542%{background-position:28.57% 16.67%}18.897%{background-position:42.86% 16.67%}20.251%{background-position:57.14% 16.67%}21.605%{background-position:71.43% 16.67%}22.959%{background-position:85.71% 16.67%}24.313%{background-position:100% 16.67%}25.667%{background-position:0% 33.33%}27.021%{background-position:14.29% 33.33%}28.375%{background-position:28.57% 33.33%}29.729%{background-position:42.86% 33.33%}31.083%{background-position:57.14% 33.33%}32.437%{background-position:71.43% 33.33%}33.791%{background-position:85.71% 33.33%}35.146%{background-position:100% 33.33%}36.500%{background-position:0% 50%}37.854%{background-position:14.29% 50%}39.208%{background-position:28.57% 50%}40.562%{background-position:42.86% 50%}41.916%{background-position:57.14% 50%}43.270%{background-position:71.43% 50%}44.624%{background-position:85.71% 50%}45.978%{background-position:100% 50%}47.332%{background-position:0% 66.67%}48.686%{background-position:14.29% 66.67%}50.040%{background-position:28.57% 66.67%}51.395%{background-position:42.86% 66.67%}52.749%{background-position:57.14% 66.67%}54.103%{background-position:71.43% 66.67%}55.457%{background-position:85.71% 66.67%}56.811%{background-position:100% 66.67%}58.165%{background-position:0% 83.33%}59.519%{background-position:14.29% 83.33%}60.873%{background-position:28.57% 83.33%}62.227%{background-position:42.86% 83.33%}63.581%{background-position:57.14% 83.33%}64.935%{background-position:71.43% 83.33%}66.289%{background-position:85.71% 83.33%}67.643%{background-position:100% 83.33%}68.998%{background-position:0% 100%}70.352%{background-position:14.29% 100%}100%{background-position:14.29% 100%}}
 @keyframes smh16{0%{background-position:0 0;animation-timing-function:steps(16,jump-none)}64%{background-position:100% 0}100%{background-position:100% 0}}
+@keyframes dockshake{0.000%{transform:translate(0,0)}2.688%{transform:translate(.6px,-.5px)}5.376%{transform:translate(-.5px,.3px)}8.064%{transform:translate(.3px,.6px)}9.418%{transform:translate(0,0)}10.772%{transform:translate(.6px,-.5px)}12.126%{transform:translate(-.5px,.3px)}13.480%{transform:translate(.3px,.6px)}14.834%{transform:translate(0,0)}16.188%{transform:translate(.6px,-.5px)}17.542%{transform:translate(-.5px,.3px)}18.897%{transform:translate(.3px,.6px)}20.251%{transform:translate(0,0)}21.605%{transform:translate(.6px,-.5px)}22.959%{transform:translate(-.5px,.3px)}24.313%{transform:translate(.3px,.6px)}25.667%{transform:translate(0,0)}27.021%{transform:translate(.6px,-.5px)}28.375%{transform:translate(-.5px,.3px)}29.729%{transform:translate(.3px,.6px)}31.083%{transform:translate(0,0)}32.437%{transform:translate(.6px,-.5px)}33.791%{transform:translate(-.5px,.3px)}35.146%{transform:translate(.3px,.6px)}36.500%{transform:translate(0,0)}37.854%{transform:translate(.6px,-.5px)}39.208%{transform:translate(-.5px,.3px)}40.562%{transform:translate(.3px,.6px)}41.916%{transform:translate(0,0)}43.270%{transform:translate(.6px,-.5px)}44.624%{transform:translate(-.5px,.3px)}45.978%{transform:translate(.3px,.6px)}47.332%{transform:translate(0,0)}48.686%{transform:translate(.6px,-.5px)}50.040%{transform:translate(-.5px,.3px)}51.395%{transform:translate(.3px,.6px)}52.749%{transform:translate(0,0)}54.103%{transform:translate(.6px,-.5px)}55.457%{transform:translate(-.5px,.3px)}56.811%{transform:translate(.3px,.6px)}58.165%{transform:translate(0,0)}59.519%{transform:translate(.6px,-.5px)}60.873%{transform:translate(-.5px,.3px)}62.227%{transform:translate(.3px,.6px)}63.581%{transform:translate(0,0)}64.935%{transform:translate(.6px,-.5px)}66.289%{transform:translate(-.5px,.3px)}67.643%{transform:translate(.3px,.6px)}68.998%{transform:translate(0,0)}70.352%{transform:translate(0,0)}100%{transform:translate(0,0)}}
+@keyframes dozeshake{0.000%{transform:translate(0,0)}5.333%{transform:translate(.6px,-.5px)}10.667%{transform:translate(-.5px,.3px)}16.000%{transform:translate(.3px,.6px)}21.333%{transform:translate(0,0)}26.667%{transform:translate(.6px,-.5px)}32.000%{transform:translate(-.5px,.3px)}37.333%{transform:translate(.3px,.6px)}42.667%{transform:translate(0,0)}48.000%{transform:translate(.6px,-.5px)}53.333%{transform:translate(-.5px,.3px)}58.667%{transform:translate(0,0)}100%{transform:translate(0,0)}}
 @keyframes boil{0%{transform:translate(0,0)}25%{transform:translate(.6px,-.5px)}50%{transform:translate(-.5px,.3px)}75%{transform:translate(.3px,.6px)}}
 .ph-swing{background-image:url(/assets/swing.jpg)}html.ready .ph-swing .mv{background-image:url(/assets/swing_loop.webp)}
 .ph-ladder{background-image:url(/assets/ladder.jpg)}html.ready .ph-ladder .mv{background-image:url(/assets/ladder_loop.webp)}
@@ -169,7 +175,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <div class="wrap sunin">
 <div style="position: relative; width: 100%; max-width: 440px; justify-self: center">
 <span class="tape"></span>
-<a class="pol lit once" style="--t: -2deg" href="/microdock/" data-play="microdock" aria-label="MicroDock: build one"><span class="ph ph-doze"><span class="mv"></span></span><span class="cap">MICRODOCK</span></a>
+<a class="pol lit once doze" style="--t: -2deg" href="/microdock/" data-play="microdock" aria-label="MicroDock: build one"><span class="ph ph-doze"><span class="mv"></span></span><span class="cap">MICRODOCK</span></a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
 <p class="kick">THE MICRODOCK</p>
