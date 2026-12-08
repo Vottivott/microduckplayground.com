@@ -100,7 +100,7 @@
   }
   d.querySelectorAll('form[data-notify]').forEach(function (f) {    // "email me when it's verified": straight to MailerLite (its double opt-in)
     f.addEventListener('submit', function (e) {
-      e.preventDefault(); var b = f.querySelector('button'), nl = f.querySelector('input[name="groups[]"]');
+      e.preventDefault(); var b = f.querySelector('button'), nl = f.querySelector('input[type=checkbox][name="groups[]"]');
       if (b) b.disabled = true;
       fetch(f.action, { method: 'POST', mode: 'no-cors', body: new FormData(f) }).then(function () {
         f.querySelectorAll('input[type=email],button,.nl').forEach(function (x) { x.hidden = true; });
