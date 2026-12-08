@@ -114,6 +114,16 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 @media (max-width:900px){.row{gap:28px}.sunin,.split{grid-template-columns:minmax(0,1fr);gap:56px}.sunin{padding-top:84px;padding-bottom:92px}}
 @media (max-width:640px){.wrap{padding-left:20px;padding-right:20px}.row{grid-template-columns:minmax(0,1fr);row-gap:72px}.string{display:none}.row .hang{max-width:340px;width:100%;justify-self:center}.note{padding:26px 22px 22px}}
 @media (prefers-reduced-motion:reduce){.hang{animation:none}.pol .mv{animation:none !important;opacity:0 !important}.pol .ph{animation:none !important}}
+.nlf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-top:30px;padding-bottom:28px;border-bottom:1px solid rgba(239,230,219,.08)}
+.nlf .nlh{margin:0;max-width:30em;font-size:15px;line-height:1.5;color:#bfb1a1}
+.nlf .nlh b{color:#fbf3ea}
+.nlf form{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 340px;max-width:520px}
+.nlf input[type=email]{flex:1 1 200px;min-width:0;font:15px/1.2 Inter,system-ui,sans-serif;padding:11px 15px;border:1px solid rgba(239,230,219,.25);border-radius:999px;background:#1d1713;color:#efe6db}
+.nlf input[type=email]::placeholder{color:#7d7064}
+.nlf .btn{min-height:44px;padding:0 22px;font-size:15px}
+.nlf .priv{flex-basis:100%;margin:2px 0 0 6px;font-size:12px;color:#8a7d70}
+.nlf .done{flex-basis:100%;margin:0;font-weight:600;color:#a9d8b2}
+.nlf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 <script src="/analytics.js" defer></script>
 </head>
@@ -139,15 +149,15 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 <div class="line">
 <svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 500 74 1000 6" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
 <div class="row">
-<div class="hang" style="margin-top: 20px"><span class="peg"></span><a class="pol loop" style="--t: -2deg" href="/swing/" data-play="swing" aria-label="Swing: how it learned"><span class="ph ph-swing"><span class="mv"></span></span><span class="cap">SWING</span></a><p class="lbl">Pumps itself up on a swing from a dead stop, throwing its head and legs in time. <a href="/swing/">How it learned &#8594;</a></p></div>
-<div class="hang" style="margin-top: 36px"><span class="peg"></span><a class="pol loop" style="--t: 1.5deg" href="/ladder/" data-play="ladder" aria-label="Ladder: how it learned"><span class="ph ph-ladder"><span class="mv"></span></span><span class="cap">LADDER</span></a><p class="lbl">Climbs a steep ladder from the floor onto a desk, blind, with a foot lock it found on its own. <a href="/ladder/">How it learned &#8594;</a></p></div>
+<div class="hang" style="margin-top: 20px"><span class="peg"></span><a class="pol dock" style="--t: -2deg" href="/charging/" data-play="charging" aria-label="Charging: how it learned to dock"><span class="ph ph-dock"><span class="mv"></span></span><span class="cap">CHARGING</span></a><p class="lbl">Sits down and scoots backwards into its egg-shaped dock until the magnetic charger clicks onto its back. <a href="/charging/">How it learned &#8594;</a></p></div>
+<div class="hang" style="margin-top: 36px"><span class="peg"></span><a class="pol loop" style="--t: 1.5deg" href="/swing/" data-play="swing" aria-label="Swing: how it learned"><span class="ph ph-swing"><span class="mv"></span></span><span class="cap">SWING</span></a><p class="lbl">Pumps itself up on a swing from a dead stop, throwing its head and legs in time. <a href="/swing/">How it learned &#8594;</a></p></div>
 <div class="hang" style="margin-top: 20px"><span class="peg"></span><a class="pol rock" style="--t: -1deg" href="/basketball/" data-play="basketball" aria-label="Basketball: how it learned"><span class="ph ph-bb"><span class="mv"></span></span><span class="cap">BASKETBALL</span></a><p class="lbl">Balances on a basketball it never sees, by feel alone: its tilt, its joints and a short memory. <a href="/basketball/">How it learned &#8594;</a></p></div>
 </div>
 </div>
 <div class="line">
 <svg class="string" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q 500 66 1000 4" fill="none" stroke="#a08a74" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
 <div class="row">
-<div class="hang" style="margin-top: 22px"><span class="peg"></span><a class="pol dock" style="--t: 1deg" href="/charging/" data-play="charging" aria-label="Charging: how it learned to dock"><span class="ph ph-dock"><span class="mv"></span></span><span class="cap">CHARGING</span></a><p class="lbl">Sits down and scoots backwards into its egg-shaped dock until the magnetic charger clicks onto its back. <a href="/charging/">How it learned &#8594;</a></p></div>
+<div class="hang" style="margin-top: 22px"><span class="peg"></span><a class="pol loop" style="--t: 1deg" href="/ladder/" data-play="ladder" aria-label="Ladder: how it learned"><span class="ph ph-ladder"><span class="mv"></span></span><span class="cap">LADDER</span></a><p class="lbl">Climbs a steep ladder from the floor onto a desk, blind, with a foot lock it found on its own. <a href="/ladder/">How it learned &#8594;</a></p></div>
 <div class="hang" style="margin-top: 34px"><span class="peg"></span><a class="pol loop" style="--t: -1.5deg" href="/chimney/" data-play="chimney" aria-label="Chimney: how it learned"><span class="ph ph-chimney"><span class="mv"></span></span><span class="cap">CHIMNEY</span></a><p class="lbl">Climbs a narrow chimney, bracing its back against one wall and its feet against the other. <a href="/chimney/">How it learned &#8594;</a></p></div>
 <div class="hang" style="margin-top: 16px"><span class="peg"></span><a class="pol loop" style="--t: 2deg" href="/stilts/" data-play="stilts" aria-label="Stilts: how it learned"><span class="ph ph-stilts"><span class="mv"></span></span><span class="cap">STILTS</span></a><p class="lbl">Walks on stilts from 10 cm all the way up to 2 m, eight times its own height. <a href="/stilts/">How it learned &#8594;</a></p></div>
 </div>
@@ -212,6 +222,7 @@ a{color:#efe6db}a:hover{color:#f3a26f}
 </div>
 </section>
 <footer style="background: #0f0c0a; color: #a89a8a">
+<div class="wrap nlf"><p class="nlh"><b>Get an email when the duck learns something new.</b> A few times a year, nothing else.</p><form data-newsletter action="https://assets.mailerlite.com/jsonp/2855539/forms/206294707163104341/subscribe" method="post"><input type="email" name="fields[email]" required placeholder="you@example.com" autocomplete="email" aria-label="Your email"><label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label><input type="hidden" name="groups[]" value="206294680560731832"><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button class="btn" type="submit">Subscribe</button><p class="priv">MailerLite keeps your email, only to send the newsletter. Unsubscribe any time.</p><p class="done" hidden>Thanks, you're on the list!</p></form></div>
 <div class="wrap" style="padding-top: 34px; padding-bottom: 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap; font-size: 14px">
 <span style="font-family: Anton, Impact, sans-serif; font-size: 20px; letter-spacing: 0.03em; color: #efe6db">MICRODUCK PLAYGROUND</span>
 <span>Experiments by Hannes von Essen. Microduck is an open-source robot by Pollen Robotics.</span>

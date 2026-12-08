@@ -98,7 +98,7 @@
       track('buy_country', { country: sel.value });
     });
   }
-  d.querySelectorAll('form[data-notify]').forEach(function (f) {    // "email me when it's verified": straight to MailerLite (no double opt-in)
+  d.querySelectorAll('form[data-notify], form[data-newsletter]').forEach(function (f) {   // "email me when it's verified", the newsletter: straight to MailerLite (no double opt-in)
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var b = f.querySelector('button'), nl = f.querySelector('input[type=checkbox][name="groups[]"]'), hp = f.querySelector('input[name="website"]');
       function sent() { f.querySelectorAll('input[type=email],button,.nl').forEach(function (x) { x.hidden = true; }); var ok = f.querySelector('.done'); if (ok) ok.hidden = false; }
@@ -107,7 +107,8 @@
       var data = new FormData(f); data.delete('website');
       fetch(f.action, { method: 'POST', mode: 'no-cors', body: data }).then(function () {
         sent();
-        track('notify_signup', { country: (f.querySelector('input[name="fields[country]"]') || {}).value, newsletter: !!(nl && nl.checked) });
+        if (f.hasAttribute('data-newsletter')) track('newsletter_signup', { page: location.pathname });
+        else track('notify_signup', { country: (f.querySelector('input[name="fields[country]"]') || {}).value, newsletter: !!(nl && nl.checked) });
       }).catch(function () { if (b) b.disabled = false; });
     });
   });
