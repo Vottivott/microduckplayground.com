@@ -115,7 +115,7 @@
   d.addEventListener('click', function (e) {                         // where visitors go: the channel, the repo, the models, the shops
     var l = e.target.closest ? e.target.closest('a[href^="http"]') : null; if (!l) return;
     var h = l.hostname.replace(/^www\./, ''), to = /youtube\./.test(h) ? 'youtube' : /github\./.test(h) ? 'github' : /huggingface\./.test(h) ? 'huggingface' : /(^|\.)x\.com$/.test(h) ? 'x' : h;
-    var p = { to: to, link: (l.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), href: l.href }, blk = l.closest('[data-cc]');
+    var p = { to: to, link: (l.getAttribute('data-label') || l.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), href: l.href }, blk = l.closest('[data-cc]');
     if (blk) p.country = blk.getAttribute('data-cc');                  // (a shop in the buyer's guide: for which country)
     track('link_out', p);
   });
@@ -124,6 +124,31 @@
     d.querySelectorAll('[data-section]').forEach(function (el) { io.observe(el); });
   }
   if (d.body.hasAttribute('data-404')) track('page_not_found', { path: location.pathname, referrer: d.referrer });
+  var REPO = 'Vottivott/microduck-playground', stars = 245;   // the repo's stars on its main links (the header's, the home page's button; not
+  var gh = [].slice.call(d.querySelectorAll('a[href="https://github.com/' + REPO + '"]')).filter(function (a) { return !a.closest('footer'); });   //  the footer's): the count
+  function fmt(n) { return n < 1000 ? String(n) : (n < 10000 ? Math.floor(n / 100) / 10 : Math.floor(n / 1000)) + 'k'; }   //  from the build, then GitHub's (kept an hour)
+  function star(n) {
+    if (!(n > 0)) return;                                            // (no count: the plain link)
+    gh.forEach(function (a) {
+      var s = a.querySelector('.gh-stars');
+      if (!s) {
+        a.setAttribute('data-label', (a.textContent || '').trim()); a.style.whiteSpace = 'nowrap';
+        s = d.createElement('span'); s.className = 'gh-stars'; s.setAttribute('aria-hidden', 'true');
+        s.style.cssText = 'margin-left:.5em;opacity:.75;font-variant-numeric:tabular-nums'; a.appendChild(s);
+      }
+      s.textContent = '\u2605 ' + fmt(n); a.setAttribute('aria-label', a.getAttribute('data-label') + ', ' + n + ' stars on GitHub');
+    });
+  }
+  if (gh.length) {
+    var kept = null;
+    try { kept = JSON.parse(localStorage.getItem('mp_stars') || 'null'); } catch (e) {}
+    star(kept && kept.n > 0 ? kept.n : stars);                      // (no call from automated browsers, the checks and bots: GitHub answers 60
+    if (!(kept && Date.now() - kept.t < 36e5) && window.fetch && !navigator.webdriver)   //  an hour per address, and the checks' fresh browsers use them up)
+      fetch('https://api.github.com/repos/' + REPO)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { var n = j && j.stargazers_count; if (!(n > 0)) return; star(n); try { localStorage.setItem('mp_stars', JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} })
+      .catch(function () {});
+  }
   function ready() { root.classList.add('ready'); }
   if (d.readyState === 'complete') ready(); else window.addEventListener('load', ready);
 })();
